@@ -1,0 +1,12 @@
+{
+  "name": "ux-process-skills",
+  "description": "UX process skills for working with an AI collaborator: research, decisions, Figma work, and keeping the work honest. You research, sketch and think. The AI builds and proposes. You direct and design.",
+  "author": {
+    "name": "Jane Marx",
+    "url": "https://janemarx.com"
+  },
+  "homepage": "https://github.com/janemarx/ux-process-skills",
+  "repository": "https://github.com/janemarx/ux-process-skills",
+  "license": "MIT",
+  "keywords": ["ux", "design", "figma", "user-research", "usability", "design-process"]
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switchboard</title>
+<style>
+/* A default palette (warm neutrals). Swap these variables for your own. */
+:root{--bg:#faf8f5;--card:#fff;--text:#1a1a1a;--text-2:#4a4a4a;--text-3:#8b7b7b;
+--accent:#5e5a6e;--accent-faint:rgba(94,90,110,.07);--border:#e5e1da;--border-strong:#cdc7bd;
+--go:#4a7c59;--wait:#c08a47;--stop:#b94f4f;--r:10px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:19px;margin:0;letter-spacing:-.01em}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:3px}
+.count{font-size:12.5px;color:var(--text-2)}
+.parking{background:var(--accent-faint);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:11px 15px;margin:14px 0 18px}
+.parking b.hd{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);margin-bottom:5px}
+.parking ol{margin:0;padding-left:19px}
+.parking li{margin:4px 0;font-size:14px}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.lanes{grid-template-columns:1fr}}
+.lane{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:15px 16px 14px;display:flex;flex-direction:column}
+.lane.user{border-top:3px solid var(--wait)}
+.lane.ai{border-top:3px solid var(--go)}
+.lane.blocked{border-top:3px solid var(--stop)}
+.lname{font-size:16px;font-weight:700;margin:0 0 2px}
+.sub{font-size:11.5px;color:var(--text-3);margin-bottom:9px}
+.pill{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:3px 8px;border-radius:20px;margin-bottom:9px}
+.pill.user{background:rgba(192,138,71,.14);color:#8a5f26}
+.pill.ai{background:rgba(74,124,89,.14);color:#356140}
+.pill.blocked{background:rgba(185,79,79,.14);color:#8e3535}
+.k{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--text-3);margin:11px 0 4px;font-weight:700}
+.stands{font-size:13.5px;color:var(--text-2);margin:0}
+.stands li{margin:4px 0}
+.stands ul{margin:0;padding-left:16px}
+.next{background:var(--accent-faint);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:14px;margin-top:3px}
+.solo{font-size:13px;color:var(--text-2);border-top:1px dashed var(--border-strong);margin-top:12px;padding-top:10px}
+.solo span{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--text-3);font-weight:700;display:block;margin-bottom:3px}
+.foot{margin-top:auto;padding-top:12px}
+button{font:inherit;font-size:13px;padding:8px 12px;border-radius:8px;border:1px solid var(--border-strong);background:#fff;cursor:pointer;min-height:40px;width:100%}
+button:hover{background:var(--accent-faint)}
+.fresh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--text-3);margin:2px 0 0}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--go);display:inline-block;flex:0 0 auto}
+.changed{background:rgba(74,124,89,.13);border:1px solid rgba(74,124,89,.4);color:#2f5c3c;border-radius:8px;padding:9px 13px;margin:12px 0 0;font-size:13.5px;font-weight:600;display:none}
+.changed.on{display:block}
+.how{font-size:12.5px;color:var(--text-3);margin-top:6px;line-height:1.6}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--go);color:#fff;padding:10px 18px;border-radius:8px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body><div class="wrap">
+
+<div class="head">
+  <h1>Switchboard</h1>
+  <div class="count">[optional: a deadline or a count that matters across projects]</div>
+</div>
+<div class="fresh"><span class="dot"></span><span id="stamp"></span></div>
+<div class="how">This page reloads itself every 45 seconds, so leave it open and it stays current. The line above says when the AI last changed it. If it changes while you are looking, a green bar appears.</div>
+<div class="changed" id="changed">The AI updated this board just now. Everything below is the new version.</div>
+
+<div class="parking">
+  <b class="hd">Yours, any time, in this order</b>
+  <ol>
+    <li>[Something the user can do alone while the AI works]</li>
+    <li>[The next thing]</li>
+  </ol>
+</div>
+
+<div class="lanes" id="lanes"></div>
+
+<div class="toast" id="toast">Copied</div>
+</div>
+<script>
+/* ============================================================
+   EDIT HERE. One object per lane. The AI rewrites this block.
+   holder: "user" | "ai" | "blocked"
+   Card copy stays plain English. The handoff strings stay
+   technical on purpose: they get pasted into a fresh chat.
+   ============================================================ */
+const UPDATED = "[day, date, time of the last change]";
+
+const LANES = [
+  {
+    name: "[Project one]",
+    sub: "[one line on what it is]",
+    holder: "user",
+    holderLabel: "[date, time: what it is waiting on from the user]",
+    stands: [
+      "<b>[Date: the newest thing that happened.]</b> [One or two plain sentences.]",
+      "<b>[Date: the thing before that.]</b> [One or two plain sentences.]"
+    ],
+    next: "<b>Next: [the one next action].</b>",
+    solo: "[Something the user can do on this project without the AI.]",
+    handoff: "[PROJECT ONE UPDATE, date and time. State. Exact file names. What was verified. What is next.]"
+  },
+  {
+    name: "[Project two]",
+    sub: "[one line on what it is]",
+    holder: "ai",
+    holderLabel: "[date, time: what the AI is doing]",
+    stands: [
+      "<b>[Date: the newest thing that happened.]</b> [One or two plain sentences.]"
+    ],
+    next: "<b>Next: [the one next action].</b>",
+    solo: "[Something the user can do on this project without the AI.]",
+    handoff: "[PROJECT TWO UPDATE, date and time. State. Exact file names. What was verified. What is next.]"
+  }
+];
+/* ============================================================ */
+
+/* BUILD is bumped by the AI on every rewrite. It is how the page knows it changed. */
+const BUILD = "[timestamp of this rewrite]";
+const loadedAt = Date.now();
+
+function ago(ms){
+  const m = Math.floor(ms/60000);
+  if (m < 1) return "seconds ago";
+  if (m === 1) return "1 minute ago";
+  if (m < 60) return m + " minutes ago";
+  const h = Math.floor(m/60);
+  return h === 1 ? "1 hour ago" : h + " hours ago";
+}
+function stamp(){
+  document.getElementById('stamp').textContent =
+    "Last changed by the AI " + UPDATED + " · you are seeing a version loaded " + ago(Date.now()-loadedAt) + " · reloading itself every 45s";
+}
+stamp(); setInterval(stamp, 15000);
+
+/* flag a real content change since the last time this browser looked */
+try {
+  const seen = sessionStorage.getItem('sb_build');
+  if (seen && seen !== BUILD) {
+    const el = document.getElementById('changed');
+    el.classList.add('on');
+    setTimeout(function(){ el.classList.remove('on'); }, 12000);
+  }
+  sessionStorage.setItem('sb_build', BUILD);
+} catch (e) { /* file:// can block storage; the page still works */ }
+
+/* keep the scroll position across the reload */
+try {
+  const y = sessionStorage.getItem('sb_scroll');
+  if (y) window.scrollTo(0, parseInt(y, 10));
+  window.addEventListener('beforeunload', function(){
+    try { sessionStorage.setItem('sb_scroll', String(window.scrollY)); } catch (e) {}
+  });
+} catch (e) {}
+
+setTimeout(function(){ location.reload(); }, 45000);
+
+document.getElementById('lanes').innerHTML = LANES.map(function(L,i){
+  return '<div class="lane '+L.holder+'">'
+    + '<div class="lname">'+L.name+'</div>'
+    + '<div class="sub">'+L.sub+'</div>'
+    + '<span class="pill '+L.holder+'">'+L.holderLabel+'</span>'
+    + '<div class="k">Where it stands</div>'
+    + '<div class="stands"><ul>'+L.stands.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul></div>'
+    + '<div class="k">Next</div>'
+    + '<div class="next">'+L.next+'</div>'
+    + '<div class="solo"><span>Without me</span>'+L.solo+'</div>'
+    + '<div class="foot"><button onclick="cp('+i+')">Copy handoff for a new chat</button></div>'
+    + '</div>';
+}).join('');
+
+function cp(i){
+  navigator.clipboard.writeText(LANES[i].handoff).then(function(){
+    var t=document.getElementById('toast');
+    t.textContent="Copied: "+LANES[i].name+" handoff";
+    t.classList.add('on'); setTimeout(function(){t.classList.remove('on');},1600);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+/* ============================================================
+   HOUSE STYLE - foundation.css (template)
+   Drop-in stylesheet for any portfolio-facing HTML artifact.
+
+   FILL IN: the colors and the two fonts in :root below. The values
+   here are plain grays and system fonts, so the page opens before
+   you fill it in. Replace every line marked REPLACE.
+
+   Pairing: the structural font = eyebrows, labels, diagram text,
+   the display title. The reading font = body, editorial, section
+   heads. Load both in <head>, or rely on your site providing them.
+   ============================================================ */
+
+:root{
+  /* --- palette: REPLACE all five with yours. After that, do not substitute. --- */
+  --ink:#1A1A1A;         /* REPLACE [text color]   - body text + section heads */
+  --second:#4D4D4D;      /* REPLACE [second color] - links, one diagram role */
+  --quiet:#808080;       /* REPLACE [quiet color]  - captions, checkpoints, edges, rules */
+  --accent:#000000;      /* REPLACE [accent]       - THE accent. Reserved for your lead role. */
+  --ground:#FFFFFF;      /* REPLACE [ground]       - page ground */
+
+  /* --- diagram role fills: REPLACE with light tints of your colors that sit on the ground --- */
+  --lead-fill:#E6E6E6;   --lead-stroke:#000000;   /* [lead role] - the one the accent is for */
+  --role2-fill:#EFEFEF;  --role2-stroke:#4D4D4D;  /* [role 2] */
+  --role3-fill:#F4F4F4;  --role3-stroke:#808080;  /* [role 3] */
+  --bg-fill:#F8F8F8;     --bg-stroke:#BFBFBF;     /* [quiet role] - the background of the picture */
+  --edge:#808080;
+
+  /* --- type: REPLACE by putting your font first in each list --- */
+  --structural:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;  /* [structural font] */
+  --reading:system-ui,'Helvetica Neue',Arial,sans-serif;                /* [reading font] */
+
+  /* --- spacing: a starting scale. Change it to your site's. --- */
+  --s1:8px; --s2:13px; --s3:21px; --s4:34px; --s5:55px; --s6:89px;
+}
+
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--reading); line-height:1.618; -webkit-font-smoothing:antialiased;
+}
+
+/* reading column. Diagrams may exceed it via their own max-width + margin:auto. */
+.wrap{max-width:820px; margin:0 auto; padding:var(--s5) var(--s4) var(--s6);}
+
+/* ---------------- type primitives ---------------- */
+/* small kicker that labels a page or a block */
+.page-eyebrow{font-family:var(--structural);font-size:13px;text-transform:uppercase;
+  letter-spacing:.16em;color:var(--quiet);margin:0 0 var(--s2);}
+/* the big display title (a thesis line reads well here) */
+h1.page-title{font-family:var(--structural);font-weight:400;font-size:clamp(28px,5vw,40px);
+  line-height:1.12;letter-spacing:-.01em;margin:0 0 var(--s4);}
+/* opening lede paragraphs */
+.lede p{font-size:clamp(18px,2.6vw,21px);line-height:1.618;margin:0 0 var(--s3);max-width:62ch;}
+
+/* per-section eyebrow */
+.eyebrow{font-family:var(--structural);font-size:13px;text-transform:uppercase;
+  letter-spacing:.1em;color:var(--quiet);margin:0 0 var(--s1);}
+/* section heading in the reading font */
+h2.sec-h{font-family:var(--reading);font-weight:600;font-size:clamp(26px,4.4vw,40px);
+  line-height:1.2;letter-spacing:-.01em;margin:0 0 var(--s3);}
+/* body copy */
+.body p, p.body, section.sec p{font-size:clamp(17px,2.4vw,21px);line-height:1.618;
+  margin:0 0 var(--s3);max-width:62ch;}
+
+/* pull statement / principle - accent left rule, structural font */
+.pull{font-family:var(--structural);font-size:clamp(16px,2.4vw,19px);line-height:1.5;
+  color:var(--ink);border-left:2px solid var(--accent);padding:4px 0 4px var(--s3);
+  margin:0 0 var(--s4);}
+
+/* caption that sits under a diagram or image */
+.caption{font-family:var(--structural);font-size:12.5px;text-transform:uppercase;
+  letter-spacing:.04em;color:var(--quiet);line-height:1.5;margin:var(--s2) 0 0;max-width:60ch;}
+
+a{color:var(--second);}
+
+/* ---------------- section rhythm ---------------- */
+section.sec{margin:0 0 var(--s6);}
+.intro{margin:0 0 var(--s6);}
+
+/* ---------------- diagram containers ---------------- */
+.diagram{margin:var(--s4) 0 var(--s2);}
+.diagram svg{display:block;width:100%;height:auto;}
+.diagram.narrow{max-width:480px;margin-left:auto;margin-right:auto;} /* tall portrait diagrams */
+
+/* ---------------- HTML/CSS diagram nodes (card-style maps) ----------------
+   Use these for stage/card maps where text must stay selectable and reflow
+   on mobile. For tight flow/decision diagrams, hand-author inline SVG instead
+   (see references/diagrams.md). Both use the same role colors.
+   Rename the classes after your own roles if you like. */
+.node{border-radius:6px;padding:12px 14px;font-size:14px;line-height:1.45;}
+.node .role{font-family:var(--structural);font-size:12px;text-transform:uppercase;
+  letter-spacing:.06em;margin:0 0 6px;display:flex;align-items:center;gap:7px;}
+.node .role::before{content:"";width:8px;height:8px;border-radius:50%;display:inline-block;flex:none;}
+.node-lead{background:var(--lead-fill);border:1.5px solid var(--lead-stroke);}
+.node-lead .role::before{background:var(--lead-stroke);}
+.node-2{background:var(--role2-fill);border:1.5px solid var(--role2-stroke);}
+.node-2 .role::before{background:var(--role2-stroke);}
+.node-3{background:var(--role3-fill);border:1.5px solid var(--role3-stroke);}
+.node-3 .role::before{background:var(--role3-stroke);}
+.node-bg{background:var(--bg-fill);border:1.5px solid var(--bg-stroke);color:var(--second);}
+.node-bg .role::before{background:var(--bg-stroke);}
+
+/* checkpoint (a review point) + outcome (the result). A plain 2px border here.
+   REPLACE with your own treatment if you want them to stand apart from the role cards. */
+.checkpoint,.outcome{background:var(--ground);border-radius:0;padding:10px 13px;
+  font-family:var(--structural);font-size:12.5px;line-height:1.4;color:var(--ink);}
+.checkpoint{border:2px solid var(--quiet);}
+.outcome{border:2px solid var(--ink);font-weight:700;}
+.checkpoint .k,.outcome .k{display:block;font-size:11.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--quiet);margin-bottom:3px;}
+
+/* a two-column layout for two roles side by side. Stacks on mobile. */
+.split{display:grid;grid-template-columns:1fr;gap:var(--s2);}
+@media(min-width:560px){.split{grid-template-columns:1fr 1fr;}}
+
+/* ---------------- reuse / cross-link list ---------------- */
+ul.reuse{list-style:none;padding:0;margin:var(--s3) 0 0;}
+ul.reuse li{font-size:clamp(17px,2.4vw,21px);line-height:1.55;margin:0 0 var(--s2);}
+ul.reuse a{font-weight:600;text-decoration:none;border-bottom:1px solid var(--quiet);}
+
+@media(max-width:560px){.wrap{padding:var(--s4) var(--s3) var(--s5);}}

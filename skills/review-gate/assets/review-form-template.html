@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<!--
+  REVIEW-GATE TEMPLATE
+
+  Fill this in per use. Two zones, and the split is the whole point:
+
+  1. THE SETTLED BLOCK. Everything the user's existing rulings already decide.
+     Grouped with counts, one approval, an expandable list of the real lines.
+     If you cannot name the ruling behind an item, it does NOT go here.
+
+  2. THE QUESTION CARDS. Genuine forks only. SIX TO EIGHT MAXIMUM.
+     Each card: a plain-language headline, the ACTUAL TEXT rendered in a
+     .spec block (before, and after where you propose a change), two or three
+     buttons with the recommended one carrying <span class="rec">, an optional
+     note field, and the file/line in small print at the bottom.
+
+  Never write a question that requires the user to open a file to answer it.
+  Never put a settled item in the question pile.
+  No em-dashes anywhere.
+
+  Leave data-pick off. Nothing starts selected. The recommended option only
+  carries the .rec label.
+  The export JS is generic; do not edit it.
+-->
+<style>
+:root{--ink:#171413;--charcoal:#5E5A6E;--mauve:#8B7B7B;--taupe:#A67F78;--ground:#FAF8F5;--rule:#E2DBD4;--rule2:#EFEAE5;--you:#F2E7E3;--engine:#EBE9EF;--paper:#fff;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:'Manrope',Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:38px 22px 70px}
+.eyebrow{font-family:'Space Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--mauve);margin:0 0 10px}
+h1{font-size:27px;line-height:1.2;font-weight:600;margin:0 0 12px;letter-spacing:-.01em}
+.lede{font-size:15px;color:var(--charcoal);margin:0 0 30px;max-width:56ch}
+.lede b{color:var(--ink);font-weight:600}
+.done{background:var(--engine);border:1.5px solid var(--charcoal);border-radius:8px;padding:17px 19px;margin:0 0 34px}
+.done h2{font-family:'Space Mono',monospace;font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 7px;font-weight:700}
+.done p{font-size:13.5px;color:var(--charcoal);margin:0 0 12px}
+.dlist{margin:0;padding:0;list-style:none;font-size:13.5px}
+.dlist li{padding:7px 0;border-top:1px solid rgba(94,90,110,.18);display:flex;gap:11px;align-items:baseline}
+.dlist li:first-child{border-top:none}
+.dn{font-family:'Space Mono',monospace;font-size:12px;color:var(--taupe);font-weight:700;min-width:26px}
+.dsel{display:flex;gap:8px;margin-top:14px}
+.dopt{font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;background:var(--ground);border:1.5px solid #D9D0CB;border-radius:6px;padding:8px 13px;color:var(--charcoal)}
+.dopt:hover{border-color:var(--mauve);color:var(--ink)}
+#done[data-pick="approve"] .dopt[data-o="approve"],#done[data-pick="hold"] .dopt[data-o="hold"]{background:var(--you);border-color:var(--taupe);color:var(--ink);font-weight:700;box-shadow:3px 3px 0 0 var(--taupe)}
+details summary{cursor:pointer;font-family:'Space Mono',monospace;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mauve);margin-top:13px}
+details summary:hover{color:var(--ink)}
+.detail{font-size:12.5px;color:var(--charcoal);margin:10px 0 0;padding-left:14px;border-left:2px solid var(--rule)}
+.detail p{margin:0 0 7px}
+.q{background:var(--paper);border:1.5px solid var(--mauve);border-radius:8px;padding:20px 21px;margin:0 0 20px}
+.qn{font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--taupe);margin:0 0 8px}
+.qt{font-size:18px;font-weight:600;line-height:1.32;margin:0 0 10px}
+.qw{font-size:14px;color:var(--charcoal);margin:0 0 15px}
+.qw b{color:var(--ink);font-weight:600}
+.spec{border:1px solid var(--rule);border-radius:6px;background:#FBF9F7;margin:0 0 15px;overflow:hidden}
+.spec .lbl{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--mauve);padding:7px 12px 0;margin:0}
+.spec .txt{padding:5px 12px 12px;font-size:13.5px;line-height:1.5;margin:0}
+.spec .b{border-top:1px dashed var(--rule)}
+.hl{background:var(--you);padding:1px 4px;border-radius:3px;box-shadow:inset 0 -1px 0 var(--taupe)}
+.opts{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 11px}
+.opt{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.03em;cursor:pointer;background:var(--ground);border:1.5px solid #D9D0CB;border-radius:6px;padding:9px 14px;color:var(--charcoal);text-align:left;line-height:1.35}
+.opt:hover{border-color:var(--mauve);color:var(--ink)}
+.q[data-pick="a"] .opt[data-o="a"],.q[data-pick="b"] .opt[data-o="b"],.q[data-pick="c"] .opt[data-o="c"]{background:var(--you);border-color:var(--taupe);color:var(--ink);font-weight:700;box-shadow:3px 3px 0 0 var(--taupe)}
+.rec{font-family:'Space Mono',monospace;font-size:9.5px;color:var(--taupe);letter-spacing:.06em}
+.qnote{width:100%;font-family:'Space Mono',monospace;font-size:12.5px;color:var(--ink);background:transparent;border:none;border-bottom:1px dashed var(--rule);padding:5px 0}
+.qnote:focus{outline:none;border-bottom-color:var(--taupe)}
+.qnote::placeholder{color:#C3BAB3}
+.src{font-family:'Space Mono',monospace;font-size:10px;color:#BFB5AE;margin:11px 0 0;letter-spacing:.03em}
+.foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:32px 0 0}
+.btn{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;background:var(--ground);border:2px solid var(--ink);box-shadow:4px 4px 0 0 var(--ink);color:var(--ink);padding:12px 19px;font-weight:700}
+.btn:active{box-shadow:2px 2px 0 0 var(--ink);transform:translate(2px,2px)}
+.status{font-family:'Space Mono',monospace;font-size:12px;text-transform:uppercase;color:var(--taupe);min-height:1em}
+#out{width:100%;min-height:120px;margin-top:8px;resize:vertical;background:#F6F3F0;border:1px solid var(--rule);border-radius:8px;padding:13px 14px;font-family:'Space Mono',monospace;font-size:12px;line-height:1.65;color:var(--ink)}
+.outlabel{font-family:'Space Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mauve);margin:20px 0 0}
+.tail{font-family:'Space Mono',monospace;font-size:12px;color:var(--mauve);line-height:1.6;margin:26px 0 0;max-width:62ch}
+</style></head>
+<body><div class="wrap">
+
+<p class="eyebrow" id="eyebrow">Review &middot; what this pass covered</p>
+<h1 id="h1">Six things to decide.</h1>
+<p class="lede">I found N problems. <b>M of them are not questions.</b> They are things you already ruled that have not been propagated yet. Approve or hold them together. The ones below are real forks I cannot derive from anything you have said.</p>
+
+<!-- ============ SETTLED BLOCK. Group by the ruling that decided them. ============ -->
+<div class="done" id="done">
+  <h2>M already ruled &middot; approve or hold</h2>
+  <p>Press Approve all, or Hold if any of it looks wrong.</p>
+  <ul class="dlist">
+    <li><span class="dn">12</span><span>Short plain sentence naming what is stale and <b>which ruling</b> already settled it.</span></li>
+    <li><span class="dn">8</span><span>Next group, same shape.</span></li>
+    <li><span class="dn">3</span><span>Things that are simply wrong, with no ruling involved.</span></li>
+  </ul>
+  <div class="dsel">
+    <button class="dopt" data-o="approve">Approve all</button>
+    <button class="dopt" data-o="hold">Hold, something is off</button>
+  </div>
+  <details><summary>show me the actual lines</summary>
+  <div class="detail">
+    <p><b>Group name:</b> file and line list goes here, in small print, for the trail only.</p>
+  </div></details>
+</div>
+
+<!-- ============ QUESTION CARDS. Six to eight maximum. Duplicate this block. ============ -->
+<div class="q" id="q1">
+  <p class="qn">Question 1 of N</p>
+  <p class="qt">A plain sentence a person could answer without opening anything.</p>
+  <p class="qw">One or two lines of why this is a real fork, in the user's terms, not Claude's notation.</p>
+  <div class="spec">
+    <p class="lbl">As written</p><p class="txt">The real current text, quoted, with the <span class="hl">contested part highlighted</span>.</p>
+    <div class="b"></div>
+    <p class="lbl">Proposed</p><p class="txt">The real proposed text, with the <span class="hl">change highlighted</span>. Drop this half when nothing is being rewritten.</p>
+  </div>
+  <div class="opts">
+    <button class="opt" data-o="a">First option<br><span class="rec">recommended &middot; one clause of why</span></button>
+    <button class="opt" data-o="b">Second option</button>
+  </div>
+  <input class="qnote" placeholder="note (optional)">
+  <p class="src">file, line</p>
+</div>
+
+<div class="foot">
+  <button class="btn" id="copy">Copy answers</button>
+  <span class="status" id="status"></span>
+</div>
+<p class="outlabel">What gets copied</p>
+<textarea id="out" readonly></textarea>
+
+<p class="tail">Nothing has been changed in any file. Note here anything that came back clean, and anything that should deliberately not be touched.</p>
+
+<script>
+/* Generic export. Do not edit when filling the template. */
+(function(){
+ var LBL={};
+ document.querySelectorAll('.q').forEach(function(q){
+   LBL[q.id]={t:q.querySelector('.qt').textContent.trim(),o:{}};
+   q.querySelectorAll('.opt').forEach(function(b){
+     var c=b.cloneNode(true); var r=c.querySelector('.rec'); if(r)r.remove();
+     LBL[q.id].o[b.dataset.o]=c.textContent.replace(/\s+/g,' ').trim();
+   });
+   q.addEventListener('click',function(e){
+     var b=e.target.closest('.opt'); if(!b)return; q.dataset.pick=b.dataset.o; build();
+   });
+   q.querySelector('.qnote').addEventListener('input',build);
+ });
+ var done=document.getElementById('done');
+ if(done){done.addEventListener('click',function(e){
+   var b=e.target.closest('.dopt'); if(!b)return; done.dataset.pick=b.dataset.o; build();
+ });}
+ var out=document.getElementById('out');
+ function build(){
+   var title=(document.getElementById('h1').textContent||'review').trim();
+   var L=['## Review: '+title,'','### Settled'];
+   if(done){
+     var n=done.querySelector('h2').textContent.trim();
+     var d=done.dataset.pick;
+     L.push(d?'- [x] '+(d==='hold'?'HOLD':'APPROVE')+': '+n:'- [ ] '+n);
+   }
+   L.push('','### Decisions');
+   document.querySelectorAll('.q').forEach(function(q){
+     var p=q.dataset.pick, n=q.querySelector('.qnote').value.trim();
+     var a=LBL[q.id].o[p];
+     L.push('- ['+(a?'x':' ')+'] '+LBL[q.id].t+' >> '+(a||'')+(n?' ('+n+')':''));
+   });
+   out.value=L.join('\n');
+ }
+ document.getElementById('copy').addEventListener('click',function(){
+   build(); var s=document.getElementById('status');
+   var fin=function(m){s.textContent=m;setTimeout(function(){s.textContent='';},2200);};
+   if(navigator.clipboard&&navigator.clipboard.writeText){
+     navigator.clipboard.writeText(out.value).then(function(){fin('Copied');},function(){out.select();fin('Selected, press Cmd+C');});
+   }else{out.select();fin('Selected, press Cmd+C');}
+ });
+ build();
+})();
+</script>
+</div></body></html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorting Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+  :root{
+    --ink:#171413; --charcoal:#5E5A6E; --mauve:#8B7B7B; --taupe:#A67F78; --ground:#FAF8F5;
+    --mono:'Space Mono','SFMono-Regular',ui-monospace,Menlo,Consolas,monospace;
+    --sans:'Manrope','Helvetica Neue',Arial,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1240px;margin:0 auto;padding:34px 28px 80px;}
+  .eyebrow{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:var(--mauve);margin:0 0 8px;}
+  h1{font-family:var(--mono);font-weight:400;font-size:clamp(24px,4vw,34px);line-height:1.12;margin:0 0 10px;}
+  .sub{font-size:15px;color:var(--charcoal);max-width:72ch;margin:0 0 22px;}
+  .toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 24px;padding:14px 0;border-top:1px solid #E7E0DA;border-bottom:1px solid #E7E0DA;}
+  button{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;padding:9px 16px;border:1.5px solid var(--taupe);background:#F2E7E3;color:#7d564d;cursor:pointer;border-radius:0;transition:background .12s;}
+  button:hover{background:#ecd9d3;}
+  button.ghostbtn{background:transparent;border-color:#C7BFB8;color:var(--mauve);}
+  button.ghostbtn:hover{background:#F1EFEC;}
+  #status{font-family:var(--mono);font-size:12px;color:var(--taupe);opacity:0;transition:opacity .2s;}
+  #status.show{opacity:1;}
+  .legend{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--mauve);display:flex;gap:6px;align-items:center;}
+  .legend .star{color:#993C1D;}
+  .board{display:grid;gap:14px;align-items:start;}
+  .col-head{font-family:var(--sans);font-size:14px;font-weight:600;padding-bottom:7px;border-bottom:2px solid;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;}
+  .col-head .count{font-family:var(--mono);font-size:12px;font-weight:400;}
+  .list{min-height:80px;display:flex;flex-direction:column;gap:8px;padding:4px;border-radius:8px;transition:background .12s;}
+  .card{border:1px solid;border-radius:8px;padding:8px 10px;cursor:grab;user-select:none;}
+  .card:active{cursor:grabbing;}
+  .card .t{font-size:13px;font-weight:600;line-height:1.25;}
+  .card .d{font-size:12px;line-height:1.4;margin-top:3px;}
+  .card.spine{border-width:2px;}
+  .card .star{font-size:11px;}
+  .ghost{opacity:.4;} .chosen{box-shadow:0 2px 10px rgba(0,0,0,.12);}
+  .modal{position:fixed;inset:0;background:rgba(23,20,19,.5);display:none;align-items:center;justify-content:center;padding:24px;z-index:50;}
+  .modal.show{display:flex;}
+  .sheet{background:var(--ground);max-width:620px;width:100%;border:1.5px solid var(--taupe);padding:22px;}
+  .sheet h2{font-family:var(--mono);font-weight:400;font-size:18px;margin:0 0 6px;}
+  .sheet p{font-size:13px;color:var(--charcoal);margin:0 0 12px;}
+  textarea{width:100%;height:320px;font-family:var(--mono);font-size:12px;line-height:1.5;padding:12px;border:1px solid #C7BFB8;background:#fff;color:var(--ink);resize:vertical;}
+  .sheet .row{display:flex;gap:10px;margin-top:14px;}
+  @media(max-width:560px){.wrap{padding:24px 16px 60px;}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow" id="eyebrow">Sorting board</p>
+  <h1 id="title">Sorting board</h1>
+  <p class="sub" id="subtitle">Drag cards between columns and reorder within a column. Your layout saves automatically in this browser. Hit Export to copy the arrangement back so the deliverable can be updated. Reset restores the starting order.</p>
+  <div class="toolbar">
+    <button id="exportBtn">Export</button>
+    <button id="resetBtn" class="ghostbtn">Reset</button>
+    <span id="status">Saved</span>
+    <span class="legend"><span class="star">&#9733;</span> = the spine (most load-bearing)</span>
+  </div>
+  <div class="board" id="board"></div>
+</div>
+<div class="modal" id="modal">
+  <div class="sheet">
+    <h2>Your arrangement</h2>
+    <p>Copied to your clipboard. Paste it back into chat to update the deliverable.</p>
+    <textarea id="exportText" readonly></textarea>
+    <div class="row"><button id="copyBtn">Copy again</button><button id="closeBtn" class="ghostbtn">Close</button></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script>
+(function(){
+  // ====================== CONFIG: edit these three blocks ======================
+  const TITLE='Sorting board';
+  const SUBTITLE='Drag cards between columns and reorder within a column. Your layout saves automatically. Hit Export to copy the arrangement back.';
+  const STORAGE_KEY='sorting-board-v1'; // bump per project so boards do not share state
+
+  // Columns. A "cut" style (dashed border, struck title) is available via dashed/strike.
+  const BUCKETS=[
+    {key:'now',   label:'Now',   fill:'#FAECE7', border:'#D85A30', spineBorder:'#993C1D', head:'#993C1D', text:'#4A1B0C'},
+    {key:'next',  label:'Next',  fill:'#E1F5EE', border:'#1D9E75', spineBorder:'#0F6E56', head:'#0F6E56', text:'#04342C'},
+    {key:'later', label:'Later', fill:'#F1EFE8', border:'#888780', spineBorder:'#5F5E5A', head:'#5F5E5A', text:'#2C2C2A'},
+    {key:'cut',   label:'Cut',   fill:'transparent', border:'#B4B2A9', head:'#888780', text:'#5F5E5A', dashed:true, strike:true},
+  ];
+
+  // Cards. spine:true adds the star. desc is REQUIRED and should be plain language.
+  const ITEMS=[
+    {id:'ex1', title:'Example item one', desc:'Replace ITEMS with your real cards. Keep descriptions plain.', bucket:'now', spine:true},
+    {id:'ex2', title:'Example item two', desc:'Each card needs a short, normal-words description.', bucket:'now'},
+    {id:'ex3', title:'Example item three', desc:'Drag me to another column to see the recolor.', bucket:'next'},
+    {id:'ex4', title:'Example item four', desc:'Parked for later.', bucket:'later'},
+    {id:'ex5', title:'Example item five', desc:'Cut, with a reason.', bucket:'cut'},
+  ];
+  // ============================================================================
+
+  document.getElementById('title').textContent=TITLE;
+  document.getElementById('subtitle').textContent=SUBTITLE;
+  const byId={}; ITEMS.forEach(it=>byId[it.id]=it);
+  const bById={}; BUCKETS.forEach(b=>bById[b.key]=b);
+  const board=document.getElementById('board');
+  board.style.gridTemplateColumns='repeat('+BUCKETS.length+',1fr)';
+
+  BUCKETS.forEach(b=>{
+    const col=document.createElement('div');
+    const head=document.createElement('div'); head.className='col-head';
+    head.style.color=b.head; head.style.borderColor=b.head;
+    head.innerHTML='<span>'+b.label+'</span><span class="count" data-c="'+b.key+'"></span>';
+    const list=document.createElement('div'); list.className='list'; list.id='list-'+b.key; list.dataset.bucket=b.key;
+    col.appendChild(head); col.appendChild(list); board.appendChild(col);
+  });
+
+  function loadState(){ try{return JSON.parse(localStorage.getItem(STORAGE_KEY));}catch(e){return null;} }
+  function saveState(){
+    const s={};
+    BUCKETS.forEach(b=>{ s[b.key]=Array.prototype.slice.call(document.querySelectorAll('#list-'+b.key+' .card')).map(c=>c.dataset.id); });
+    try{localStorage.setItem(STORAGE_KEY,JSON.stringify(s));}catch(e){}
+    flash('Saved');
+  }
+  function styleCard(card){
+    const bucket=card.closest('.list').dataset.bucket; const b=bById[bucket]; const it=byId[card.dataset.id];
+    card.style.background=b.fill;
+    card.style.border=(b.dashed?'1px dashed ':( (it&&it.spine)?'2px solid ':'1px solid '))+(b.border);
+    card.querySelector('.t').style.color=b.text; card.querySelector('.t').style.textDecoration=b.strike?'line-through':'none';
+    card.querySelector('.d').style.color=b.head;
+  }
+  function makeCard(it){
+    const el=document.createElement('div'); el.className='card'+(it.spine?' spine':''); el.dataset.id=it.id;
+    const t=document.createElement('div'); t.className='t';
+    if(it.spine){const s=document.createElement('span'); s.className='star'; s.textContent='★ '; t.appendChild(s);}
+    t.appendChild(document.createTextNode(it.title));
+    const d=document.createElement('div'); d.className='d'; d.textContent=it.desc;
+    el.appendChild(t); el.appendChild(d); return el;
+  }
+  function render(){
+    const saved=loadState(); const layout={}; BUCKETS.forEach(b=>layout[b.key]=[]);
+    if(saved){ const placed={}; BUCKETS.forEach(b=>{(saved[b.key]||[]).forEach(id=>{if(byId[id]){layout[b.key].push(id);placed[id]=1;}});});
+      ITEMS.forEach(it=>{if(!placed[it.id]) (layout[it.bucket]||layout[BUCKETS[0].key]).push(it.id);});
+    } else { ITEMS.forEach(it=>{(layout[it.bucket]||layout[BUCKETS[0].key]).push(it.id);}); }
+    BUCKETS.forEach(b=>{ const list=document.getElementById('list-'+b.key); list.innerHTML='';
+      layout[b.key].forEach(id=>{ const c=makeCard(byId[id]); list.appendChild(c); styleCard(c); }); });
+    updateCounts();
+  }
+  function updateCounts(){ BUCKETS.forEach(b=>{ document.querySelector('[data-c="'+b.key+'"]').textContent='· '+document.querySelectorAll('#list-'+b.key+' .card').length; }); }
+  let statusTimer; function flash(m){ const e=document.getElementById('status'); e.textContent=m; e.classList.add('show'); clearTimeout(statusTimer); statusTimer=setTimeout(()=>e.classList.remove('show'),1200); }
+  function buildMarkdown(){
+    const d=new Date(); const stamp=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+    let out='# Sorting board export ('+stamp+')\n';
+    const start={}; BUCKETS.forEach(b=>start[b.key]=[]); ITEMS.forEach(it=>(start[it.bucket]||start[BUCKETS[0].key]).push(it.id));
+    const untouched=BUCKETS.every(b=>Array.prototype.map.call(document.querySelectorAll('#list-'+b.key+' .card'),c=>c.dataset.id).join()===start[b.key].join());
+    if(untouched) out+='\nNo card was moved. This is still the starting order the AI proposed.\n';
+    BUCKETS.forEach(b=>{ const cards=document.querySelectorAll('#list-'+b.key+' .card');
+      out+='\n## '+b.label+' · '+cards.length+'\n'; if(!cards.length){out+='- (none)\n'; return;}
+      Array.prototype.forEach.call(cards,c=>{ const it=byId[c.dataset.id]; out+='- **'+it.title+(it.spine?' (spine)':'')+'**: '+it.desc+'\n'; }); });
+    return out;
+  }
+  function copyText(t){ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(()=>{});} else {const ta=document.getElementById('exportText'); ta.select(); try{document.execCommand('copy');}catch(e){}} }
+  document.getElementById('exportBtn').addEventListener('click',()=>{ const md=buildMarkdown(); document.getElementById('exportText').value=md; document.getElementById('modal').classList.add('show'); copyText(md); });
+  document.getElementById('copyBtn').addEventListener('click',()=>{ copyText(document.getElementById('exportText').value); flash('Copied'); });
+  document.getElementById('closeBtn').addEventListener('click',()=>document.getElementById('modal').classList.remove('show'));
+  document.getElementById('modal').addEventListener('click',function(e){ if(e.target===this) this.classList.remove('show'); });
+  document.getElementById('resetBtn').addEventListener('click',()=>{ if(confirm('Reset to the starting order? Your current arrangement in this browser will be cleared.')){ try{localStorage.removeItem(STORAGE_KEY);}catch(e){} render(); flash('Reset'); } });
+
+  render();
+  BUCKETS.forEach(b=>{ new Sortable(document.getElementById('list-'+b.key),{ group:'cards', animation:150, ghostClass:'ghost', chosenClass:'chosen', fallbackOnBody:true, swapThreshold:0.65,
+    onAdd:function(evt){ styleCard(evt.item); updateCounts(); }, onSort:function(){ updateCounts(); saveState(); } }); });
+})();
+</script>
+</body>
+</html>

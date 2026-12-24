@@ -1,0 +1,15 @@
+{
+  "name": "janemarx",
+  "description": "UX process skills by Jane Marx",
+  "owner": {
+    "name": "Jane Marx",
+    "url": "https://janemarx.com"
+  },
+  "plugins": [
+    {
+      "name": "ux-process-skills",
+      "source": "./",
+      "description": "UX process skills for working with an AI collaborator: research, decisions, Figma work, and keeping the work honest."
+    }
+  ]
+}

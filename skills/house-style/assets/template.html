@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Untitled - [Your name]</title>
+  <!-- [your font link tag goes here, unless your site already serves the fonts] -->
+  <!-- paste foundation.css here, or <link rel="stylesheet" href="foundation.css"> -->
+  <style>/* PASTE assets/foundation.css */</style>
+</head>
+<body>
+<!-- Everything inside .wrap is the block you lift into your site. -->
+<div class="wrap">
+
+  <!-- INTRO ------------------------------------------------ -->
+  <header class="intro">
+    <p class="page-eyebrow">Section label</p>
+    <h1 class="page-title">A claim, not a topic.</h1>
+    <div class="lede">
+      <p>One or two opening paragraphs. State the point. See references/voice.md.</p>
+    </div>
+  </header>
+
+  <!-- A SECTION -------------------------------------------- -->
+  <section class="sec">
+    <p class="eyebrow">The eyebrow</p>
+    <h2 class="sec-h">A heading that makes a claim</h2>
+    <p>Body copy. Follow references/voice.md. Every number traceable.</p>
+
+    <!-- a tiny sample diagram: lead role, checkpoint, second role.
+         The grays match foundation.css. Replace the hex values with your role colors
+         and the labels with your own. -->
+    <div class="diagram narrow">
+      <svg viewBox="0 0 320 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sample: a lead-role box leading through a checkpoint to a second-role box.">
+        <defs>
+          <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#808080"/>
+          </marker>
+        </defs>
+        <!-- lead role (the accent) -->
+        <rect x="40" y="16" width="240" height="48" rx="6" fill="#E6E6E6" stroke="#000000" stroke-width="1.5"/>
+        <text x="160" y="38" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#000000">[LEAD ROLE TAG]</text>
+        <text x="160" y="55" text-anchor="middle" font-family="ui-monospace,monospace" font-size="14" fill="#1A1A1A">The decision</text>
+        <line x1="160" y1="64" x2="160" y2="86" stroke="#808080" stroke-width="1.5" marker-end="url(#a)"/>
+        <!-- checkpoint -->
+        <rect x="60" y="92" width="200" height="44" fill="#FFFFFF" stroke="#808080" stroke-width="2"/>
+        <text x="160" y="118" text-anchor="middle" font-family="ui-monospace,monospace" font-size="11" fill="#1A1A1A">[CHECKPOINT]</text>
+        <line x1="160" y1="136" x2="160" y2="158" stroke="#808080" stroke-width="1.5" marker-end="url(#a)"/>
+        <!-- second role -->
+        <rect x="40" y="164" width="240" height="44" rx="6" fill="#EFEFEF" stroke="#4D4D4D" stroke-width="1.5"/>
+        <text x="160" y="191" text-anchor="middle" font-family="ui-monospace,monospace" font-size="14" fill="#1A1A1A">[Role 2 does this]</text>
+      </svg>
+    </div>
+    <p class="caption">What the diagram shows, in one line</p>
+  </section>
+
+</div>
+</body>
+</html>
