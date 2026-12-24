@@ -73,8 +73,8 @@ check-yourself and design-collaborator carry the plan gate too.
               v
    =====  1. RESEARCH  =====
    [ participant-recruitment ]        get the right people in the room   (TEMPLATE)
-   [ interview-synthesis-pipeline ]   raw quotes -> themes you confirm   (MY SETUP)
-   [ usability-session-capture ]      one test session -> a clean record   (MY SETUP)
+   [ interview-synthesis-pipeline ]   raw quotes -> themes you confirm   (TEMPLATE)
+   [ usability-session-capture ]      one test session -> a clean record   (TEMPLATE)
    [ usability-metrics ]              SUS, SEQ, completion, severity
               |
               v
@@ -90,7 +90,7 @@ check-yourself and design-collaborator carry the plan gate too.
    [ figma-hygiene-audit ]            clean file before anyone sees it
    [ prototype-wiring-spec ]          screens -> a clickable prototype
    [ figma-prototype-video-tricks ]   typing and screenshot effects
-   [ tweak-loop ]                     collect tweaks, apply in one pass   (MY SETUP)
+   [ tweak-loop ]                     collect tweaks, apply in one pass   (TEMPLATE)
               |
               v
    =====  4. CHECK IT  (you call these on purpose)  =====
@@ -115,7 +115,6 @@ check-yourself and design-collaborator carry the plan gate too.
 ## Labels
 
 - **Template:** fill in the parts in [brackets] before you use it.
-- **My setup:** uses my folder names and test forms. Have your AI adapt it to yours.
 - **⚠ Heads up: asks a lot.** It stops and asks before risky actions. It is slower, and it is meant to be.
 - **⚠ Heads up: uses a lot of tokens.** It starts a fresh reviewer again and again. Set a round limit.
 - **Claude only, for now:** depends on a Claude feature. I'm still working on a version that works with any AI.
@@ -148,8 +147,8 @@ First: the house rule and the plan gate, above. They are not a skill. They go in
 | Skill | What it does | Label | Download |
 |---|---|---|---|
 | [participant-recruitment](skills/participant-recruitment/SKILL.md) | Drafts short outreach emails to recruit research participants. Saves a draft in your email and never sends. | Template | [zip](downloads/participant-recruitment.zip) |
-| [interview-synthesis-pipeline](skills/interview-synthesis-pipeline/SKILL.md) | Turns raw interviews into a quote bank and theme tags you confirm, quoted exactly and attributed. The AI does not write the insights. | My setup | [zip](downloads/interview-synthesis-pipeline.zip) |
-| [usability-session-capture](skills/usability-session-capture/SKILL.md) | Processes one moderated usability session into a transcript, results and a session record. | My setup | [zip](downloads/usability-session-capture.zip) |
+| [interview-synthesis-pipeline](skills/interview-synthesis-pipeline/SKILL.md) | Turns raw interviews into a quote bank and theme tags you confirm, quoted exactly and attributed. The AI does not write the insights. | Template | [zip](downloads/interview-synthesis-pipeline.zip) |
+| [usability-session-capture](skills/usability-session-capture/SKILL.md) | Processes one moderated usability session into a transcript, results and a session record. | Template | [zip](downloads/usability-session-capture.zip) |
 | [usability-metrics](skills/usability-metrics/SKILL.md) | Scores and checks SUS, SEQ, completion rates and severity ratings. |  | [zip](downloads/usability-metrics.zip) |
 
 ### 2. Think it through
@@ -169,7 +168,7 @@ First: the house rule and the plan gate, above. They are not a skill. They go in
 | [figma-hygiene-audit](skills/figma-hygiene-audit/SKILL.md) | Audits a Figma page for placeholder text, layer debris, tap-target and text-style problems, then fixes them with a dry run first. |  | [zip](downloads/figma-hygiene-audit.zip) |
 | [prototype-wiring-spec](skills/prototype-wiring-spec/SKILL.md) | Turns a folder of Figma screens into a wired, testable prototype. |  | [zip](downloads/prototype-wiring-spec.zip) |
 | [figma-prototype-video-tricks](skills/figma-prototype-video-tricks/SKILL.md) | The typing effect and the screenshot moment for prototype walkthrough videos. |  | [zip](downloads/figma-prototype-video-tricks.zip) |
-| [tweak-loop](skills/tweak-loop/SKILL.md) | Collects design tweaks while you click through, draws options, takes your rulings, then applies them in one pass. | My setup | [zip](downloads/tweak-loop.zip) |
+| [tweak-loop](skills/tweak-loop/SKILL.md) | Collects design tweaks while you click through, draws options, takes your rulings, then applies them in one pass. | Template | [zip](downloads/tweak-loop.zip) |
 
 ### 4. Check it
 
@@ -205,14 +204,17 @@ Next session, vault-bootstrap loads this record.
 - **[design-collaborator](skills/design-collaborator/SKILL.md):** an operating manual for an AI design collaborator. [Download](downloads/design-collaborator.zip)
 - **[curate-skill-library](skills/curate-skill-library/SKILL.md):** keep all your skills in one library folder, then get them into Claude as your own plugin, or into another agent. The plugin step needs your own build script. [Download](downloads/curate-skill-library.zip)
 - **[participant-recruitment](skills/participant-recruitment/SKILL.md):** drafts short outreach emails to recruit research participants. Saves a draft in your email and never sends. [Download](downloads/participant-recruitment.zip)
+- **[interview-synthesis-pipeline](skills/interview-synthesis-pipeline/SKILL.md):** turns raw interviews into a quote bank and theme tags you confirm, quoted exactly and attributed. The AI does not write the insights. [Download](downloads/interview-synthesis-pipeline.zip)
+- **[usability-session-capture](skills/usability-session-capture/SKILL.md):** processes one moderated usability session into a transcript, results and a session record. [Download](downloads/usability-session-capture.zip)
 - **[concept-shaper](skills/concept-shaper/SKILL.md):** gives an early idea structure (problem, audience, MVP, open questions) without killing it. [Download](downloads/concept-shaper.zip)
 - **[ux-mentor](skills/ux-mentor/SKILL.md):** a UX colleague for critiques, usability questions and interaction patterns. It holds your work to your own design philosophy. [Download](downloads/ux-mentor.zip)
+- **[tweak-loop](skills/tweak-loop/SKILL.md):** collects design tweaks while you click through, draws options, takes your rulings, then applies them in one pass. [Download](downloads/tweak-loop.zip)
 - **[honest-review-and-text-map](skills/honest-review-and-text-map/SKILL.md):** an end-of-session retrospective with a map of how the work got done, run by a fresh reviewer. [Download](downloads/honest-review-and-text-map.zip)
 - **[ripple](skills/ripple/SKILL.md):** keeps project docs in agreement with the work as it changes. [Download](downloads/ripple.zip)
 - **[switchboard](skills/switchboard/SKILL.md):** one status board for all your projects: where each stands, the one next action and who is holding it. The AI keeps it current. [Download](downloads/switchboard.zip)
 - **[house-style](skills/house-style/SKILL.md):** builds pages and diagrams in your own house style: your palette, your two fonts, your diagram colors. [Download](downloads/house-style.zip)
 
-Ten skills are templates: vault-bootstrap, design-collaborator, curate-skill-library, participant-recruitment, concept-shaper, ux-mentor, honest-review-and-text-map, ripple, switchboard and house-style. To use one, copy its folder from `skills/` into your own skills folder and fill in the parts in [brackets] there. One more skill has one fill-in: ux-case-study-writer (your case study questions).
+Thirteen skills are templates: vault-bootstrap, design-collaborator, curate-skill-library, participant-recruitment, interview-synthesis-pipeline, usability-session-capture, concept-shaper, ux-mentor, tweak-loop, honest-review-and-text-map, ripple, switchboard and house-style. To use one, copy its folder from `skills/` into your own skills folder and fill in the parts in [brackets] there. One more skill has one fill-in: ux-case-study-writer (your case study questions).
 
 You don't have to fill them in by hand. Give the template to your AI agent and have it help you fill it out. It may already know some of the answers. Better: run a session in director-mode, load each template, and make it your own. You get a feel for director-mode that way, because it presents options for you to pick from.
 
@@ -235,7 +237,7 @@ github.com/janemarx/ux-process-skills
    paste it.
 4. Read the director-mode skill and run the rest of this session
    that way: show me options, recommend one, and let me pick.
-5. Ten of the skills are templates with blanks. Tell me what each
+5. Thirteen of the skills are templates with blanks. Tell me what each
    one does in one line, and ask which ones I want to set up.
 6. Take me through those one at a time. Use what you already know
    about me. Ask me for facts as plain questions. If I don't know,

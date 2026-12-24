@@ -5,16 +5,22 @@ description: Batch design tweaks in one pass. The user dumps notes while clickin
 
 # Tweak loop
 
-**My setup.** *A note from the author: this skill uses my folder names and test forms. Have your AI adapt it to yours.*
+> **For the AI:** This skill has blanks to fill in first: `[your tweak ledger]` and `[your project instructions file]`, under "Your details". If they are still blank, don't run it yet. Offer to help the user fill in their own copy. If they have one, use that. If only `[your handoff notes]` is blank, go ahead without handoff notes.
 
-One pass for many design changes. The user gives feedback freely, in Figma or in a prototype. Claude builds nothing until the user has finished, then does the whole batch at once. A project's own tweak-loop brief and Tweak Ledger win where they are more specific (for example `<project>/Process/Handoffs/<tweak-loop brief>.md` and `<project>/03 Design/Tweak Ledger.md`).
+> **How to use this template:** Fill in "Your details" once: where each project's list of tweaks lives, your project instructions file, and where you keep handoff notes if you keep them. The rest works as written.
 
-Paths follow a numbered phase layout (01 Discover / 03 Design / 04 Validate); adapt to yours. Handoff notes are optional.
+One pass for many design changes. The user gives feedback freely, in Figma or in a prototype. Claude builds nothing until the user has finished, then does the whole batch at once. A project's own tweak-loop brief and Tweak Ledger win where they are more specific.
+
+## Your details
+
+- **Your tweak ledger:** `[where each project's list of tweaks lives, e.g. "<project>/03 Design/Tweak Ledger.md"]`
+- **Your project instructions file:** `[e.g. "<project>/CLAUDE.md"]`
+- **Your handoff notes:** `[where you keep notes for the next chat, e.g. "<project>/Process/Handoffs/". Optional: if you keep none, delete the two mentions of handoff notes below]`
 
 **Scope of a round.** Most rounds are Figma only: capture, options, rule, apply, records. Phase 5 (HTML) runs only when the project has an HTML prototype built from the canvas and the user wants it rebuilt this round. If it isn't clear which kind of round this is, ask once at the start with chips: "Figma only" / "Figma + HTML".
 
 ## Before anything
-- Load the notes vault. Read the project `CLAUDE.md`, the newest handoff, the Tweak Ledger (if the project has none, create `03 Design/Tweak Ledger.md` with the columns phase 1 fills: T-number, status, kind, source, the user's words, sitemap number, link, frame id; plus a ruling log) and the standing rulings. Do not re-ask what those answer.
+- Load the notes vault. Read `[your project instructions file]`, the newest note in `[your handoff notes]`, the Tweak Ledger (if the project has none, create `[your tweak ledger]` with the columns phase 1 fills: T-number, status, kind, source, the user's words, sitemap number, link, frame id; plus a ruling log) and the standing rulings. Do not re-ask what those answer.
 - The new round starts at the ledger's next T-number.
 
 ## Phase 1 · Capture (user present)
@@ -46,12 +52,12 @@ A Figma-only round goes from here straight to phase 6.
 1. Back up the current prototype to a dated backup folder (`<date> - tweaks`) first.
 2. Measure which frames changed instead of trusting the list. Hash every reachable frame in Figma and compare it with the raw extract the build was made from, leaving icon keys out (SVG export differs run to run). Re-read only the changed and new frames, including variables bound through component properties.
 3. Rebuild the HTML prototype with the project's own build process. Unchanged screens must come out identical to the live build, with reaction targets compared by value. Keep retired frames out. Update the prototype's behavior for anything the tweaks changed (routes, default values, labels).
-4. Add checks for the changed behavior, then run the new checks and the existing ones. Run the tap audit and regenerate the tap map.
+4. Add checks for the changed behavior, then run the new checks and the existing ones. If the project has a tap audit and a tap map, run the audit and regenerate the map.
 5. Retest the changed flows: one fresh-context tester, real mouse clicks, over the flows the tweaks touch. Fix what this pass caused; list what was already there.
 6. Save the files to the notes vault, check the sizes landed, and give the user the full path to the files. Ledger: `in HTML` plus a Phase 5 record. **Never deploy without the user's word** (deploys can cost hosting credits).
 
 ## Phase 6 · Records
-Ripple sweep with the user's approval (Sitemap, User Flows, Design System, Copy Log where touched). Update the handoff's START HERE and the project `CLAUDE.md` Last-updated line.
+Ripple sweep with the user's approval (Sitemap, User Flows, Design System, Copy Log where touched). Update the newest note in `[your handoff notes]` and the Last-updated line in `[your project instructions file]`.
 
 ## Context room
 Phase 4 and phase 5 pull a lot of Figma data into the chat. If a chat is already long, finish the current phase, write its record in the ledger, and give the user a short paste-ready line for a fresh chat that names the brief and the ledger. Never ask the user to open a file and copy a prompt out of it.

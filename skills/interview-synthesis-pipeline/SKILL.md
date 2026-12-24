@@ -1,13 +1,15 @@
 ---
 name: interview-synthesis-pipeline
-description: "Standardized path from raw user interview to defensible synthesis. Use this skill when the user is doing UX research interviews for a design project (a bootcamp capstone or any other study) and needs to capture, tag, or affinity-map quotes. Three modes: capture (raw notes → structured quote bank), tag (quote bank → theme tags, the user confirms), affinity (confirmed tags → cluster-ready format). Trigger on phrases like \"synthesize this interview,\" \"process this transcript,\" \"build a quote bank,\" \"tag these quotes,\" \"affinity map,\" \"P3 just finished,\" or any sentence referencing interview participants by initial/number, transcript files, recorded interviews, or research synthesis. The skill writes everything to Obsidian under the project's `01 Discover/` phase folder (`Interviews/`, `Transcripts/`, `Synthesis/`). Hard rule: never paraphrase quotes, never invent insights, always attribute by participant."
+description: "Standardized path from raw user interview to defensible synthesis. Use this skill when the user is doing UX research interviews for a design project (a bootcamp capstone or any other study) and needs to capture, tag, or affinity-map quotes. Three modes: capture (raw notes → structured quote bank), tag (quote bank → theme tags, the user confirms), affinity (confirmed tags → cluster-ready format). Trigger on phrases like \"synthesize this interview,\" \"process this transcript,\" \"build a quote bank,\" \"tag these quotes,\" \"affinity map,\" \"P3 just finished,\" or any sentence referencing interview participants by initial/number, transcript files, recorded interviews, or research synthesis. The skill writes everything to the user's notes app, in the project's research folder (`Interviews/`, `Transcripts/`, `Synthesis/`). Hard rule: never paraphrase quotes, never invent insights, always attribute by participant."
 ---
 
 # Interview Synthesis Pipeline
 
-**My setup.** *A note from the author: this skill uses my folder names and test forms. Have your AI adapt it to yours.*
+> **For the AI:** This skill has blanks to fill in first: the parts in `[brackets]` under "Your details". If they are still blank, don't run it yet. Offer to help the user fill in their own copy. If they have one, use that. If only the sharing tool is blank, go ahead and skip the frontmatter section.
 
-A structured path from raw interview material to a defensible synthesis. Three modes. Use whichever fits the moment. Outputs always go to Obsidian.
+> **How to use this template:** Fill in "Your details" once: the app your notes live in, the folder your research goes in, and the tool you share finished pieces in. The rest works as written.
+
+A structured path from raw interview material to a defensible synthesis. Three modes. Use whichever fits the moment. Outputs always go to `[your notes app]`.
 
 ## The premise
 
@@ -15,14 +17,18 @@ Synthesis is the user's job, not Claude's. This skill prepares raw material in a
 
 The research bottleneck is moving from raw interview material to publishable themes. The fix is consistent structure, not faster AI inference.
 
+## Your details
+
+- **Your notes app:** `[the app your notes live in, as a folder of .md files the AI can write to, e.g. Obsidian]`
+- **Your research folder:** `[the folder in each project where research goes, e.g. "01 Discover"]`
+- **Your sharing tool:** `[where you share finished pieces, e.g. Notion. If you have none, delete the frontmatter section below]`
+
 ## File conventions
 
-Paths follow numbered phase folders (01 Discover and so on); adapt them to yours.
-
-All outputs live in the project's `01 Discover/` phase folder:
+All outputs live in the project's `[your research folder]/`:
 
 ```
-<project>/01 Discover/
+<project>/[your research folder]/
 ├── Interviews/
 │   ├── YYYY-MM-DD - P1.md
 │   ├── YYYY-MM-DD - P2.md
@@ -34,7 +40,7 @@ All outputs live in the project's `01 Discover/` phase folder:
 │   ├── Affinity Clusters.md   (post-clustering, written by the user with Claude formatting)
 │   └── Synthesis Insights.md  (5-8 insights, each with quote backing; the user writes, Claude formats)
 ├── Personas/
-│   ├── <Name>.md          (one per persona, Obsidian source of truth)
+│   ├── <Name>.md          (one per persona, the source of truth)
 │   └── ...
 └── Journey Maps/
     ├── <flow-name>.md     (one per major user flow)
@@ -43,7 +49,7 @@ All outputs live in the project's `01 Discover/` phase folder:
 
 ## YAML frontmatter on shareable artifacts
 
-Personas, journey maps, and any synthesis artifact that may eventually be mirrored to Notion should carry frontmatter that tracks the mirror state. This lets a sync check keep Obsidian as the source of truth.
+Personas, journey maps, and any synthesis artifact that may eventually be mirrored to `[your sharing tool]` should carry frontmatter that tracks the mirror state. This lets a sync check keep `[your notes app]` as the source of truth.
 
 Standard frontmatter:
 
@@ -51,19 +57,19 @@ Standard frontmatter:
 ---
 type: persona | journey-map | insight | quote-bank
 project: <project name>
-source: obsidian
-notion_url: <paste when mirrored to Notion, leave blank otherwise>
-last_synced: <YYYY-MM-DD of last push to Notion, blank if never>
+source: [your notes app]
+mirror_url: <paste when mirrored to [your sharing tool], leave blank otherwise>
+last_synced: <YYYY-MM-DD of last push to [your sharing tool], blank if never>
 ---
 ```
 
-`source: obsidian` declares that this file is the canonical source and Notion (if linked) is a publication mirror. This is the default for synthesis artifacts.
+`source: [your notes app]` declares that this file is the canonical source and `[your sharing tool]` (if linked) is a publication mirror. This is the default for synthesis artifacts.
 
-(Some other files use `source: notion` to declare that Notion is canonical and Obsidian holds a pulled copy. Different convention, different direction. The `source:` field disambiguates which way sync should flow.)
+(Some other files use `source: [your sharing tool]` to declare that `[your sharing tool]` is canonical and `[your notes app]` holds a pulled copy. Different convention, different direction. The `source:` field disambiguates which way sync should flow.)
 
-When writing a persona or journey map for the first time, populate `type`, `project`, `source: obsidian`; leave `notion_url` and `last_synced` blank. When the user mirrors to Notion manually, they (or you, on their instruction) update `notion_url` and `last_synced` to point at the Notion mirror.
+When writing a persona or journey map for the first time, populate `type`, `project`, `source: [your notes app]`; leave `mirror_url` and `last_synced` blank. When the user mirrors to `[your sharing tool]` manually, they (or you, on their instruction) update `mirror_url` and `last_synced` to point at the mirror.
 
-Interview files (`01 Discover/Interviews/YYYY-MM-DD - P<#>.md`) don't need this frontmatter: they're working files, never mirrored to Notion.
+Interview files (`[your research folder]/Interviews/YYYY-MM-DD - P<#>.md`) don't need this frontmatter: they're working files, never mirrored.
 
 ## Three modes
 
@@ -74,7 +80,7 @@ Interview files (`01 Discover/Interviews/YYYY-MM-DD - P<#>.md`) don't need this 
 **Input:** Free-form notes, transcript, or audio-to-text dump. May include the interviewer's questions interleaved with answers if the interview was recorded.
 
 **What Claude does:**
-1. Create the participant file at `01 Discover/Interviews/YYYY-MM-DD - P<#>.md` using the template below
+1. Create the participant file at `[your research folder]/Interviews/YYYY-MM-DD - P<#>.md` using the template below
 2. Extract verbatim quotes: anything the user or the participant said that's substantive. Don't paraphrase.
 3. Tag each quote with one or more PRELIMINARY themes (these are guesses; the user confirms in Mode 2)
 4. Note Claude's own observations in a separate section, clearly marked, so the user can use or ignore them
@@ -115,7 +121,7 @@ Interview files (`01 Discover/Interviews/YYYY-MM-DD - P<#>.md`) don't need this 
 - Observations are clearly labeled as Claude's. They're not insights: they're "I noticed X, you might want to follow up on Y."
 - Never speculate about what the participant "really meant." Only what they said.
 
-**Review widget:** After drafting a capture and before locking it, show a review view so the user can review without reading the full file: an inline review widget if your app draws one; otherwise a short HTML form or a checklist. Contents: metric cards (quote count, theme count, insight count, status), a highlight box for anything that forks with prior interviews, quotes grouped by theme in collapsible sections with timestamps, the user's insights verbatim, Claude's observations, open follow-ups, and two action buttons ("Lock" / "I have edits"). The widget is a view only. The Obsidian .md file is always the artifact of record; nothing lives in the widget that isn't already in the file. Lock = mark the file final and update any status notes you keep, then stop.
+**Review widget:** After drafting a capture and before locking it, show a review view so the user can review without reading the full file: an inline review widget if your app draws one; otherwise a short HTML form or a checklist. Contents: metric cards (quote count, theme count, insight count, status), a highlight box for anything that forks with prior interviews, quotes grouped by theme in collapsible sections with timestamps, the user's insights verbatim, Claude's observations, open follow-ups, and two action buttons ("Lock" / "I have edits"). The widget is a view only. The .md file in `[your notes app]` is always the artifact of record; nothing lives in the widget that isn't already in the file. Lock = mark the file final and update any status notes you keep, then stop.
 
 ### Mode 2: Tag
 
@@ -124,7 +130,7 @@ Interview files (`01 Discover/Interviews/YYYY-MM-DD - P<#>.md`) don't need this 
 **Input:** Multiple participant files (already in Capture format).
 
 **What Claude does:**
-1. Build or update `01 Discover/Synthesis/Quote Bank.md`: all quotes from all participants, grouped by current preliminary themes
+1. Build or update `[your research folder]/Synthesis/Quote Bank.md`: all quotes from all participants, grouped by current preliminary themes
 2. For each preliminary theme, count how many participants touched it
 3. Surface contradictions: where do participants directly disagree on the same topic?
 4. Propose theme consolidations or splits, with reasoning; the user confirms
@@ -170,8 +176,8 @@ Touched by: P2, P5 (2/N)
 **Input:** Confirmed theme tags from Mode 2.
 
 **What Claude does:**
-1. Format `01 Discover/Synthesis/Affinity Clusters.md`: each confirmed theme as a section with all quotes that fit, ready for the user to cluster physically or digitally
-2. After the user writes their insights, format them into `01 Discover/Synthesis/Synthesis Insights.md`: 5-8 insights, each with quote backing, attribution, and a confidence note
+1. Format `[your research folder]/Synthesis/Affinity Clusters.md`: each confirmed theme as a section with all quotes that fit, ready for the user to cluster physically or digitally
+2. After the user writes their insights, format them into `[your research folder]/Synthesis/Synthesis Insights.md`: 5-8 insights, each with quote backing, attribution, and a confidence note
 
 **Synthesis Insights template (the user writes, Claude formats):**
 
@@ -203,7 +209,7 @@ Touched by: P2, P5 (2/N)
 
 - **A general research skill, if you have one:** topic research ("what do I know about X?") is a different job from interview synthesis.
 - **`design-collaborator`:** voice rules, banned vocabulary, the plan-gate operating rule
-- **`check-yourself`:** pre-action checklist before writing to your notes vault
+- **`check-yourself`:** pre-action checklist before writing to `[your notes app]`
 - **`ux-case-study-writer`:** what to do with insights when writing the case study later
 
 ## Hard refusals

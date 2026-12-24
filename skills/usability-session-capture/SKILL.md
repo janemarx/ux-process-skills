@@ -1,20 +1,28 @@
 ---
 name: usability-session-capture
-description: "Process one moderated usability test session (transcript + runner export) into transcript file, Results block, session capture, CLAUDE.md bump. Any project, any round. Triggers: process P3, next session, here's the transcript."
+description: "Process one moderated usability test session (transcript + runner export) into transcript file, Results block, session capture, and an update to the project instructions file. Any project, any round. Triggers: process P3, next session, here's the transcript."
 ---
 
 # Usability session capture
 
-**My setup.** *A note from the author: this skill uses my folder names and test forms. Have your AI adapt it to yours.*
+> **For the AI:** This skill has blanks to fill in first: the parts in `[brackets]` under "Your details". If they are still blank, don't run it yet. Offer to help the user fill in their own copy. If they have one, use that.
+
+> **How to use this template:** Fill in "Your details" once: where your test rounds go, the form you log scores in, and your project instructions file. The rest works as written. It is written for these scores: per-task U/A/F (unassisted / assisted / failed), SEQ, the two UMUX-Lite items, and one word.
 
 The designer moderated the session and watched the participant's screen. Claude builds the record. One session per pass, four files landed, one report, then wait.
+
+## Your details
+
+- **Your testing folder:** `[the folder in each project where test rounds go, e.g. "04 Validate"]`
+- **Your session form:** `[the form you log scores in during a session, e.g. an HTML session runner that exports a participant record]`
+- **Your project instructions file:** `[e.g. "<project>/CLAUDE.md"]`
 
 ## Sources of truth, ranked
 
 1. **The designer's screen-share observation.** What happened on screen: taps, task completions, which screen, whether they understood. The designer saw it. The audio did not.
 2. **Auto transcript.** Exact words and timecodes. Audio only. Drops words, joins late, mishears names.
-3. **Runner export** (the scores logged in the session form). Numbers: per-task U/A/F (unassisted / assisted / failed), SEQ, UMUX-Lite items, one word. Blank means blank.
-4. **Vault docs.** Prior rulings, taxonomy, copy log, discovery interviews, earlier captures, project CLAUDE.md.
+3. **Runner export** (the scores logged in `[your session form]`). Numbers: per-task U/A/F (unassisted / assisted / failed), SEQ, UMUX-Lite items, one word. Blank means blank.
+4. **Vault docs.** Prior rulings, taxonomy, copy log, discovery interviews, earlier captures, `[your project instructions file]`.
 
 **"Not in the transcript" means unknown from audio. It never means it didn't happen.** Write "not on the recording; designer to confirm" or record the designer's ruling. Never write "wasn't run," never turn transcript silence into a follow-up item, never reopen a ruling that is already on file.
 
@@ -50,14 +58,12 @@ The moderator often does not run the script task by task. Participants move fast
 
 ## Pipeline (land all four in one turn)
 
-Paths follow a numbered phase layout (01 Discover / 03 Design / 04 Validate); adapt to yours. Handoff notes are optional.
-
-1. **Transcript:** `04 Validate/Round <n>/Transcripts/<Project> Usability R<n> - P<#>_transcript.txt`
-2. **Results:** back up `04 Validate/Round <n>/Results - Round <n>.md` (dated copy into the project's `Archive/`), then append at the bottom:
+1. **Transcript:** `[your testing folder]/Round <n>/Transcripts/<Project> Usability R<n> - P<#>_transcript.txt`
+2. **Results:** back up `[your testing folder]/Round <n>/Results - Round <n>.md` (dated copy into the project's archive folder), then append at the bottom:
    `## P<#> · <Project> · <Lane> lane`
    Date. SEQ line ("not asked this session. Left blank on purpose, not backfilled" when not asked). One `### <Task ID>. <Task name>` per task with `- Outcome:`. "At the end": both UMUX-Lite items as n / 7, UMUX-Lite with the math shown, one word. Capture and transcript paths. Compute nothing else; outcomes and findings are the designer's to rule.
-3. **Capture:** `04 Validate/Round <n>/YYYY-MM-DD - Session - P<#>.md`, structure below. Match the existing captures' header exactly.
-4. **Project CLAUDE.md:** bump the state block (sessions done, who is next, headline tallies). Correct stale lines you touched. Additive only.
+3. **Capture:** `[your testing folder]/Round <n>/YYYY-MM-DD - Session - P<#>.md`, structure below. Match the existing captures' header exactly.
+4. **`[your project instructions file]`:** bump the state block (sessions done, who is next, headline tallies). Correct stale lines you touched. Additive only.
 
 Then report in chat: what landed, protocol notes, cross-session tallies. Then stop.
 
@@ -88,7 +94,7 @@ Ruling line if the script wasn't followed (date it).
 ## Blank export and the U/A/F rule
 
 - The designer rules U/A/F from what they watched. Always. The transcript is never a source for outcomes.
-- Export outcome "-": leave "-" in Results and capture with "Designer to rule; not inferred from transcript." In the landing report, one line: "Runner U/A/F blank. Your ruling?" On the designer's word, fill all surfaces (Results, capture header, CLAUDE.md) and mark "(designer's ruling, from the screen share; blank in the runner)".
+- Export outcome "-": leave "-" in Results and capture with "Designer to rule; not inferred from transcript." In the landing report, one line: "Runner U/A/F blank. Your ruling?" On the designer's word, fill all surfaces (Results, capture header, `[your project instructions file]`) and mark "(designer's ruling, from the screen share; blank in the runner)".
 - SEQ not asked: blank, "not backfilled."
 - A task not audible on tape but ruled by the designer: record the ruling. Protocol note may say "not audible; designer confirms from the screen share." Nothing more.
 - Scale misstated in session ("one to six"): record per the instrument, note the misstatement in protocol notes only.
