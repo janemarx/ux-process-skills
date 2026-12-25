@@ -6,7 +6,7 @@ It is for designers who still want to do the designing. No skill picks the look 
 
 The skills slow the AI down, which puts you in control of the work. It reads the real file before it states a fact, shows a short plan and waits for your go, and asks again before it deletes or overwrites anything.
 
-It also works in context: your project notes live in a vault, and the AI works from them. A vault is a folder of plain text notes on your own computer, the kind an app like Obsidian opens.
+It also works in context: your project notes live in a vault, and the AI works from them. A vault is one folder on your own computer that holds everything. Don't have one? See [Set up a vault](#set-up-a-vault).
 
 [Get it](#get-it)
 
@@ -66,6 +66,8 @@ check-yourself and design-collaborator carry the plan gate too.
 
 The skills work best when your AI can read what you already decided. I keep three kinds of record in my vault. CLAUDE.md is what Claude calls its instructions file. Other tools have their own name for the same file.
 
+No vault yet? [Set up a vault](#set-up-a-vault) walks you through it.
+
 - **One main CLAUDE.md.** It loads at the start of every session and points to each project. vault-bootstrap loads it.
 - **One CLAUDE.md per project.** It says where the project stands right now. Put this line near the top so it stays current: "Whenever you work in this folder, offer to update this file when something is finished, a decision changes, or the session ends."
 - **A handoff when I'm done with a chat.** I close out every conversation. I say I'm done, or ready to hand off, and the AI writes the handoff: a short file in the project folder, named handoff, the date and the topic (for example handoff-2026-12-24-plugin-page.md), with what was said and decided. Then it updates the project's CLAUDE.md. It is not fully automatic. You have to take part a little, so what happened in the chat doesn't stay only in the chat. If the handoff and the CLAUDE.md disagree, the newest handoff wins.
@@ -84,7 +86,7 @@ The most important skills, and the ones I use the most.
 
 - **[check-yourself](skills/check-yourself/SKILL.md):** makes the AI stop and check your project records before it deletes, overwrites, states a fact or adds something you never decided. That includes your Figma canvas. ⚠ Heads up: it asks a lot. [Download](downloads/check-yourself.zip)
 - **[director-mode](skills/director-mode/SKILL.md):** runs a design decision as a few options with a recommended pick and a quick picture, one decision at a time, with you as the director. Works best in Claude, which can draw the options as pictures right in the chat. [Download](downloads/director-mode.zip)
-- **[vault-bootstrap](skills/vault-bootstrap/SKILL.md):** gets an AI oriented at the start of every session by loading your notes vault's main instructions file first, so you stop re-explaining your setup. Template. [Download](downloads/vault-bootstrap.zip)
+- **[vault-bootstrap](skills/vault-bootstrap/SKILL.md):** gets an AI oriented at the start of every session by loading your vault's main instructions file first, so you stop re-explaining your setup. Template. [Download](downloads/vault-bootstrap.zip)
 - **[design-collaborator](skills/design-collaborator/SKILL.md):** an operating manual for an AI design collaborator. Template. [Download](downloads/design-collaborator.zip)
 - **[figma-mcp-helper](skills/figma-mcp-helper/SKILL.md):** rules for reading and writing Figma through MCP without breaking the file. [Download](downloads/figma-mcp-helper.zip)
 - **[loopdeeloop](skills/loopdeeloop/SKILL.md):** builds, has a fresh reviewer check the work cold, fixes, and repeats until a round comes back clean. ⚠ Heads up: it uses a lot of tokens, so set a round limit. [Download](downloads/loopdeeloop.zip)
@@ -172,7 +174,7 @@ First: the house rule and the plan gate, above. They are not a skill. They go in
 | Skill | What it does | Label | Download |
 |---|---|---|---|
 | [check-yourself](skills/check-yourself/SKILL.md) | Makes the AI stop and check your project records before it deletes, overwrites, states a fact or adds something you never decided. That includes your Figma canvas. | ⚠ Heads up: asks a lot | [zip](downloads/check-yourself.zip) |
-| [vault-bootstrap](skills/vault-bootstrap/SKILL.md) | Gets an AI oriented at the start of every session by loading your notes vault's main instructions file first, so you stop re-explaining your setup. | Template | [zip](downloads/vault-bootstrap.zip) |
+| [vault-bootstrap](skills/vault-bootstrap/SKILL.md) | Gets an AI oriented at the start of every session by loading your vault's main instructions file first, so you stop re-explaining your setup. | Template | [zip](downloads/vault-bootstrap.zip) |
 | [design-collaborator](skills/design-collaborator/SKILL.md) | An operating manual for an AI design collaborator. | Template | [zip](downloads/design-collaborator.zip) |
 | [curate-skill-library](skills/curate-skill-library/SKILL.md) | Keep all your skills in one library folder, then get them into Claude as your own plugin, or into another agent. The plugin step needs your own build script. | Template | [zip](downloads/curate-skill-library.zip) |
 
@@ -243,7 +245,7 @@ Next session, vault-bootstrap loads this record.
 
 ## Templates
 
-- **[vault-bootstrap](skills/vault-bootstrap/SKILL.md):** gets an AI oriented at the start of every session by loading your notes vault's main instructions file first, so you stop re-explaining your setup. [Download](downloads/vault-bootstrap.zip)
+- **[vault-bootstrap](skills/vault-bootstrap/SKILL.md):** gets an AI oriented at the start of every session by loading your vault's main instructions file first, so you stop re-explaining your setup. [Download](downloads/vault-bootstrap.zip)
 - **[design-collaborator](skills/design-collaborator/SKILL.md):** an operating manual for an AI design collaborator. [Download](downloads/design-collaborator.zip)
 - **[curate-skill-library](skills/curate-skill-library/SKILL.md):** keep all your skills in one library folder, then get them into Claude as your own plugin, or into another agent. The plugin step needs your own build script. [Download](downloads/curate-skill-library.zip)
 - **[participant-recruitment](skills/participant-recruitment/SKILL.md):** drafts short outreach emails to recruit research participants. Saves a draft in your email and never sends. [Download](downloads/participant-recruitment.zip)
@@ -263,7 +265,80 @@ You don't have to fill them in by hand. Give the template to your AI agent and h
 
 If you install the plugin, edits inside the installed copy are lost when it updates, so keep your filled-in versions in your own skills folder.
 
+## Set up a vault
+
+### What a vault is
+
+A vault is a folder. Mine holds everything: markdown files, HTML files, my project files, PDF exports, audio recordings and transcripts. Markdown is easy for the AI to read. HTML is easy for me to read.
+
+Obsidian is a free program for viewing markdown files. The folder works without it. Syncing between computers is the part Obsidian charges for, $5 a month. Syncthing does it for free.
+
+It's the first time in my life I've had the file system I imagine in my head, in real life.
+
+### How to set one up
+
+1. **Get your chats.** Download your data from ChatGPT and everybody else. Or go through one by one and have each AI write a markdown summary of the conversation.
+2. **Talk out your folders.** Talk to your AI, ask it a bunch of questions, and figure out a folder structure based on your life.
+3. **Make the rules.** Ask it about sorting. Ask it about naming. You make all the choices. One of mine: the AI is not allowed to make its own top level folders.
+4. **Put the chats in.** Use Obsidian and an import plugin to bring everything in and sort it. I used Nexus AI Chat Importer. Expect a few rounds of telling the AI where things go.
+5. **Tell /vault-bootstrap.** Have your AI customize the skill to you and the vault you set up, so it knows where things go based on the topic you're on.
+6. **Work from it.** After that you don't import anything. The AI writes the file paths into your project files and writes itself handoffs.
+
+### One prompt to start
+
+Paste this into your AI and it walks you through all six.
+
+```
+We're setting up my vault. A vault is one folder on my computer that
+holds everything: notes, project files, PDFs, recordings,
+transcripts.
+
+You take the reins and walk me through it. Ask me one question at a
+time and wait for my answer. If you can't do something yourself,
+walk me through it one step at a time.
+
+1. Ask who I am, what I do, and what I want the vault for.
+2. Ask if I have my chats yet. If I don't, tell me how to export
+   them from each AI I use, or how to have each one write a markdown
+   summary of a conversation. If an export takes a while, keep going
+   and come back to it.
+3. Ask me questions about my life and my work until we have a folder
+   structure. Ask where on my computer the vault goes and what to
+   call it. Show it to me. I approve it before you make anything.
+4. Ask me about sorting and naming: where each kind of thing goes,
+   how files get named, what happens when something doesn't fit. I
+   make every choice. Write my choices down as rules in one
+   instructions file at the top of the vault (in Claude, that is
+   CLAUDE.md).
+5. Help me install Obsidian, which is free, and a chat import
+   plugin. Nexus AI Chat Importer is one. Bring my chats in and sort
+   them by my rules. Ask me about anything that doesn't fit.
+6. If I have the /vault-bootstrap skill, update it to match this
+   vault and these rules.
+
+Rules for you: never make a top level folder without asking me.
+Never delete anything. Before you move files, tell me the plan in
+plain words and wait for me to say go.
+```
+
+### If you use more than one computer
+
+```
+Help me set up Syncthing so my vault folder stays the same on all my
+computers. It's free. Walk me through it one step at a time. Turn on
+file versioning before the first sync, so a file deleted on one
+computer can be brought back. Tell me when to close Obsidian.
+```
+
+### Pruning
+
+The vault can overflow. I don't automate that. I want to be in the loop, so we talk it out when it comes up. Have fun pruning. You're on your own with that.
+
+The same how-to comes with the plugin as a file: [SET-UP-A-VAULT.md](skills/vault-bootstrap/SET-UP-A-VAULT.md).
+
 ## Get it
+
+No vault yet? [Set up a vault](#set-up-a-vault) walks you through it.
 
 **The easy way: paste this into Claude**
 
@@ -277,26 +352,32 @@ github.com/janemarx/ux-process-skills
    through it one step at a time.
 3. Show me the whole box under "Start here" in the README: the house
    rule and every line under it. When I say go, add all of it to my
-   instructions file, or tell me where to paste it.
+   instructions file, or tell me where to paste it. If I have no
+   instructions file yet, hold the box until we make one in step 5.
 4. Read the director-mode skill and use it for every choice in this
    session: show me options, recommend one, and let me pick. Facts
    about me are plain questions, not options.
-5. Thirteen of the skills are templates with blanks. Tell me what each
+5. Ask if I have a vault: one folder on my computer that holds my
+   notes and project files. If I don't, read SET-UP-A-VAULT.md in
+   the vault-bootstrap skill and walk me through it before the
+   templates. Do its vault-bootstrap step with the templates, in
+   step 7.
+6. Thirteen of the skills are templates with blanks. Tell me what each
    one does in one line and which are quick to set up. Recommend two
    or three to start with, and ask which ones I want to set up.
-6. Take me through those one at a time. Before we start, ask me once
+7. Take me through those one at a time. Before we start, ask me once
    for the files that already hold the answers: my brand kit or style
    guide, my site's CSS, my instructions file. Fill the blanks from
    those and from what you already know about me. Ask me only for
    what is left, as plain questions. If I don't know, leave the blank
    and take out its example. Don't make anything up.
-7. Show me each finished skill. When I say go, save the whole skill
+8. Show me each finished skill. When I say go, save the whole skill
    folder as my own copy, outside the plugin, so an update can't
    erase it. Start its description with "My filled-in copy, use this
    one." Swap the template notes at the top for: "My copy. If a
    blank is left, ask me once, write my answer into this copy, then
    carry on." If you can't save it, give me a zip to upload.
-8. At the end, tell me what you saved and where, what is still
+9. At the end, tell me what you saved and where, what is still
    blank, and whether I need to restart.
 ```
 

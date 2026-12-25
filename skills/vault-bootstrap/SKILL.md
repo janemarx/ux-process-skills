@@ -1,15 +1,15 @@
 ---
 name: vault-bootstrap
-description: "Orient Claude at the start of a fresh session by loading the root instruction file (for example CLAUDE.md) of the user's notes vault. Use this skill whenever the user says \"load my vault,\" \"mount my vault,\" \"mount [your vault name],\" \"start my session,\" \"orient yourself,\" \"load vault context,\" \"I have an Obsidian vault,\" or sends any opening message that references their vault, CLAUDE.md, skills or workflow, or asks Claude to get oriented. Also trigger on the first message of a session if the user mentions the vault by name, Obsidian, or any project or person that lives in the vault: in those cases, bootstrap first, then do the task. Handles different AI surfaces: one with a native filesystem (for example Claude Code), one that connects folders through a folder picker (a desktop app), and one with no filesystem (a web or mobile chat)."
+description: "Orient Claude at the start of a fresh session by loading the root instruction file (for example CLAUDE.md) of the user's vault. Use this skill whenever the user says \"load my vault,\" \"mount my vault,\" \"mount [your vault name],\" \"start my session,\" \"orient yourself,\" \"load vault context,\" \"I have an Obsidian vault,\" or sends any opening message that references their vault, CLAUDE.md, skills or workflow, or asks Claude to get oriented. Also trigger on the first message of a session if the user mentions the vault by name, Obsidian, or any project or person that lives in the vault: in those cases, bootstrap first, then do the task. Handles different AI surfaces: one with a native filesystem (for example Claude Code), one that connects folders through a folder picker (a desktop app), and one with no filesystem (a web or mobile chat)."
 ---
 
-> **For the AI:** This skill has blanks to fill in first: `[your vault path]`, `[your vault name]`, `[your skills folder]` and the fallback facts near the end. If they are still blank, don't run it yet. Offer to help the user fill in their own copy. If they have one, use that.
+> **For the AI:** This skill has blanks to fill in first: `[your vault path]`, `[your vault name]`, `[your skills folder]` and the fallback facts near the end. If they are still blank, don't run it yet. Offer to help the user fill in their own copy. If they have one, use that. No vault yet? Read SET-UP-A-VAULT.md in this skill's folder and walk the user through it first.
 
 > **How to use this template:** Replace every `[bracketed]` placeholder with your own details: your vault path and name, your skills folder, and the fallback facts near the end. This template assumes your main instructions file is CLAUDE.md at the vault root; rename it everywhere if yours differs. No CLAUDE.md yet? Create one at your vault root with your folder map, tone rules and active projects. Delete any surface in Step 1 that you never use. The rest is the pattern and can stay as written.
 
 # Vault Bootstrap
 
-Get Claude oriented to the user's notes vault at the start of a session.
+Get Claude oriented to the user's vault at the start of a session.
 
 ## Vault location
 

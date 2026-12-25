@@ -20,7 +20,7 @@ One pass for many design changes. The user gives feedback freely, in Figma or in
 **Scope of a round.** Most rounds are Figma only: capture, options, rule, apply, records. Phase 5 (HTML) runs only when the project has an HTML prototype built from the canvas and the user wants it rebuilt this round. If it isn't clear which kind of round this is, ask once at the start with chips: "Figma only" / "Figma + HTML".
 
 ## Before anything
-- Load the notes vault. Read `[your project instructions file]`, the newest note in `[your handoff notes]`, the Tweak Ledger (if the project has none, create `[your tweak ledger]` with the columns phase 1 fills: T-number, status, kind, source, the user's words, sitemap number, link, frame id; plus a ruling log) and the standing rulings. Do not re-ask what those answer.
+- Load the vault. Read `[your project instructions file]`, the newest note in `[your handoff notes]`, the Tweak Ledger (if the project has none, create `[your tweak ledger]` with the columns phase 1 fills: T-number, status, kind, source, the user's words, sitemap number, link, frame id; plus a ruling log) and the standing rulings. Do not re-ask what those answer.
 - The new round starts at the ledger's next T-number.
 
 ## Phase 1 · Capture (user present)
@@ -54,7 +54,7 @@ A Figma-only round goes from here straight to phase 6.
 3. Rebuild the HTML prototype with the project's own build process. Unchanged screens must come out identical to the live build, with reaction targets compared by value. Keep retired frames out. Update the prototype's behavior for anything the tweaks changed (routes, default values, labels).
 4. Add checks for the changed behavior, then run the new checks and the existing ones. If the project has a tap audit and a tap map, run the audit and regenerate the map.
 5. Retest the changed flows: one fresh-context tester, real mouse clicks, over the flows the tweaks touch. Fix what this pass caused; list what was already there.
-6. Save the files to the notes vault, check the sizes landed, and give the user the full path to the files. Ledger: `in HTML` plus a Phase 5 record. **Never deploy without the user's word** (deploys can cost hosting credits).
+6. Save the files to the vault, check the sizes landed, and give the user the full path to the files. Ledger: `in HTML` plus a Phase 5 record. **Never deploy without the user's word** (deploys can cost hosting credits).
 
 ## Phase 6 · Records
 Ripple sweep with the user's approval (Sitemap, User Flows, Design System, Copy Log where touched). Update the newest note in `[your handoff notes]` and the Last-updated line in `[your project instructions file]`.

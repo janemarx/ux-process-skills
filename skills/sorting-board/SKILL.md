@@ -31,7 +31,7 @@ The template includes what designers asked for once they had a board in front of
 - **Live counts** per bucket in the column header.
 - **A "spine" marker** (star) for the single most load-bearing item, if there is one.
 - **localStorage persistence**, so the user's layout survives a reload.
-- **Export to markdown**, grouped by bucket in the chosen order, copied to clipboard. This is the bridge back to the deliverable (a browser file cannot write to the user's notes vault, so the loop is sort, export, paste back).
+- **Export to markdown**, grouped by bucket in the chosen order, copied to clipboard. This is the bridge back to the deliverable (a browser file cannot write to the user's vault, so the loop is sort, export, paste back).
 - **Reset to the starting baseline.**
 - The template ships with a default palette (Manrope, Space Mono, warm neutrals); swap the CSS variables for your own. The board doubles as a portfolio-friendly artifact.
 

@@ -27,6 +27,7 @@ h1{font-size:19px;margin:0;letter-spacing:-.01em}
 .st.doing{background:var(--accent);color:var(--card)}
 .st.todo{background:color-mix(in srgb,var(--accent) 10%,transparent);color:color-mix(in srgb,var(--accent) 80%,var(--text))}
 .st.wait{background:color-mix(in srgb,var(--stop) 14%,transparent);color:color-mix(in srgb,var(--stop) 76%,var(--text))}
+.st.hold{background:transparent;color:var(--text-2);box-shadow:inset 0 0 0 1px var(--border-strong)}
 .st.done{background:color-mix(in srgb,var(--go) 16%,transparent);color:color-mix(in srgb,var(--go) 76%,var(--text))}
 .tally{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
 .tally .st{font-size:11px}
@@ -74,9 +75,17 @@ button:hover{background:var(--accent-faint)}
 <div class="toast" id="toast">Copied</div>
 </div>
 <script>
+/* The page reloads itself every 45 seconds. This sits apart from the
+   board's script, so the page still picks up a fixed file after a
+   broken one. Leave it alone. */
+setTimeout(function(){ location.reload(); }, 45000);
+</script>
+<script>
 /* ============================================================
    EDIT HERE. On every update the AI rewrites this block, down
    to the line of equals signs under BUILD, and nothing else.
+   (The one exception: the palette variables at the top of the
+   page, when the user wants their own colors.)
 
    One row per task:
      s    the status: "turn"  = your turn (only the user can do it,
@@ -84,19 +93,26 @@ button:hover{background:var(--accent-faint)}
                       "doing" = in progress (started, not finished)
                       "todo"  = not started
                       "wait"  = waiting (the note says on what)
+                      "hold"  = on hold (the user set it aside for now)
                       "done"  = done
+          A status word the page does not know shows as written,
+          in the Not started color, so a wrong word is easy to see.
      t    the task: starts with a verb, eight words at most
      n    a note of five words at most, or ""
-     u    an http, https or file link to open, optional
+     u    a link to open, optional: a web page, a file, or a
+          link into an app
      now  optional, on "turn" rows only: 1, 2, 3 ... puts the row
           in the "Do now" list at the top, in that order.
           Five rows at most across the whole board.
 
    Rows are tasks. No sentences, no dates, no history.
+   No goal line? Keep GOAL and set it to "".
    The handoff strings stay technical on purpose: they get pasted
    into a fresh chat. Keep each string on one line. Put a
    backslash before any double quote inside it, and double
-   any backslash.
+   any backslash. The same goes for every string in this
+   block: a task, a note or a name with a double quote in it
+   needs the backslash too.
    ============================================================ */
 const UPDATED = "[day, date, time of the last change]";
 const GOAL = "[optional: a deadline or a goal that matters across projects]";
@@ -111,6 +127,7 @@ const PROJECTS = [
       { s: "doing", t: "[A task that is started and not finished]", n: "[what is left]" },
       { s: "todo",  t: "[A task nobody has begun]", n: "" },
       { s: "wait",  t: "[A task that cannot move yet]", n: "[what it waits on]" },
+      { s: "hold",  t: "[A task the user set aside for now]", n: "[when it comes back]" },
       { s: "done",  t: "[A finished task]", n: "" }
     ]
   },
@@ -129,12 +146,16 @@ const PROJECTS = [
 const BUILD = "[timestamp of this rewrite]";
 /* ============================================================ */
 
-const LABEL = { turn: "Your turn", doing: "In progress", todo: "Not started", wait: "Waiting", done: "Done" };
-const ORDER = ["turn", "doing", "todo", "wait", "done"];
-const ALIAS = { "your turn": "turn", "in progress": "doing", "in-progress": "doing", "progress": "doing", "not started": "todo", "not-started": "todo", "waiting": "wait", "blocked": "wait" };
+const LABEL = { turn: "Your turn", doing: "In progress", todo: "Not started", wait: "Waiting", hold: "On hold", done: "Done" };
+const ORDER = ["turn", "doing", "todo", "wait", "hold", "done"];
+const ALIAS = { "your turn": "turn", "in progress": "doing", "in-progress": "doing", "progress": "doing", "not started": "todo", "not-started": "todo", "waiting": "wait", "blocked": "wait", "on hold": "hold", "on-hold": "hold", "on_hold": "hold", "onhold": "hold", "held": "hold", "parked": "hold", "park": "hold", "paused": "hold", "pause": "hold", "deferred": "hold", "shelved": "hold", "pending": "wait", "started": "doing", "wip": "doing", "to do": "todo", "to-do": "todo", "your-turn": "turn", "complete": "done", "completed": "done", "finished": "done" };
+/* the projects that are really there: a missing or empty entry is skipped, so it does not empty the page */
+var BOARD = (typeof PROJECTS !== "undefined") ? PROJECTS : [];
+if (!Array.isArray(BOARD)) BOARD = (BOARD && typeof BOARD === "object") ? [BOARD] : [];
+BOARD = BOARD.filter(function(P){ return P && typeof P === "object"; });
 
-document.getElementById('stamp').textContent = "Last changed by the AI " + UPDATED + " · reloads itself every 45s";
-document.getElementById('goal').textContent = GOAL;
+document.getElementById('stamp').textContent = "Last changed by the AI " + (typeof UPDATED === "string" ? UPDATED : "") + " · reloads itself every 45s";
+document.getElementById('goal').textContent = (typeof GOAL === "string") ? GOAL : "";
 
 /* show the bar when the board changed since this tab last loaded it */
 try {
@@ -147,55 +168,71 @@ try {
   sessionStorage.setItem('sb_build', BUILD);
 } catch (e) { /* file:// can block storage; the page still works */ }
 
-setTimeout(function(){ location.reload(); }, 45000);
-
 function esc(x){ return String(x == null ? "" : x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+/* the rows of one project; anything that is not a row is skipped */
+function list(P){
+  var t = P && P.tasks;
+  if (!Array.isArray(t)) t = (t && typeof t === "object") ? [t] : [];
+  return t.filter(function(k){ return k && typeof k === "object"; });
+}
+function norm(k){
+  var s = String(k.s == null ? "" : k.s).toLowerCase().replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
+  return ALIAS[s] || s;
+}
 function status(k){
-  var s = String(k.s == null ? "" : k.s).toLowerCase().trim();
-  if (ALIAS[s]) s = ALIAS[s];
+  var s = norm(k);
   return ORDER.indexOf(s) < 0 ? "todo" : s;
+}
+/* the words on the pill: a status word the page does not know shows as written */
+function pill(k){
+  var raw = String(k.s == null ? "" : k.s).trim();
+  return (raw && ORDER.indexOf(norm(k)) < 0) ? raw : LABEL[status(k)];
 }
 function safeLink(u){
   u = String(u == null ? "" : u).trim();
   if (!u) return "";
   var probe = u.replace(/[\u0000-\u0020]+/g, "");   /* a scheme can hide behind spaces or tabs */
-  if (/^(https?:|file:)/i.test(probe)) return u;
-  return /^[a-z][a-z0-9+.-]*:/i.test(probe) ? "" : u;   /* no other schemes */
+  return /^(javascript|data|vbscript):/i.test(probe) ? "" : u;   /* a link that could run code is dropped */
 }
 function row(k, note){
   var s = status(k), u = safeLink(k.u);
   var t = u ? '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(k.t)+'</a>' : esc(k.t);
   return '<div class="row'+(s === 'done' ? ' isdone' : '')+'">'
-    + '<span><span class="st '+s+'">'+LABEL[s]+'</span></span>'
+    + '<span><span class="st '+s+'">'+esc(pill(k))+'</span></span>'
     + '<span class="t">'+t+'</span>'
     + '<span class="n">'+esc(note == null ? k.n : note)+'</span>'
     + '</div>';
 }
 function tasksOf(P){
   /* rows in status order; the order inside one status is kept as written */
-  return (P.tasks || []).map(function(k,i){ return {k:k,i:i}; }).sort(function(a,b){
+  return list(P).map(function(k,i){ return {k:k,i:i}; }).sort(function(a,b){
     return (ORDER.indexOf(status(a.k)) - ORDER.indexOf(status(b.k))) || (a.i - b.i);
   }).map(function(x){ return x.k; });
 }
 
 /* Do now: the rows marked now, in that order, with the project's name beside each */
 var nowRows = [];
-PROJECTS.forEach(function(P){ (P.tasks || []).forEach(function(k){ if (k.now && status(k) === 'turn') nowRows.push({k:k, p:P.name}); }); });
+BOARD.forEach(function(P){ list(P).forEach(function(k){ if (k.now && status(k) === 'turn') nowRows.push({k:k, p:P.name}); }); });
 nowRows.sort(function(a,b){ return Number(a.k.now) - Number(b.k.now); });
 nowRows = nowRows.slice(0, 5);
 if (nowRows.length) {
-  document.getElementById('now').innerHTML = nowRows.map(function(x){ return row(x.k, x.p); }).join('');
+  document.getElementById('now').innerHTML = nowRows.map(function(x){
+    var n = String(x.k.n == null ? "" : x.k.n).trim();
+    return row(x.k, n ? n + " · " + x.p : x.p);   /* the note, then the project's name */
+  }).join('');
   document.getElementById('nowcount').textContent = nowRows.length === 1 ? "1 task" : nowRows.length + " tasks";
 } else {
   document.getElementById('nowsec').style.display = 'none';
 }
 
 /* one card per project */
-document.getElementById('projects').innerHTML = PROJECTS.map(function(P,i){
+document.getElementById('projects').innerHTML = BOARD.map(function(P,i){
   var rows = tasksOf(P);
-  var left = rows.filter(function(k){ return status(k) !== 'done'; }).length;
+  /* tasks on hold are not counted as left */
+  var left = rows.filter(function(k){ var s = status(k); return s !== 'done' && s !== 'hold'; }).length;
+  var held = rows.filter(function(k){ return status(k) === 'hold'; }).length;
   return '<div class="sec">'
-    + '<div class="sech"><b>'+esc(P.name)+'</b><span>'+(left ? left+' left' : (rows.length ? 'all done' : ''))+'</span></div>'
+    + '<div class="sech"><b>'+esc(P.name)+'</b><span>'+(left ? left+' left' : (held ? 'on hold' : (rows.length ? 'all done' : '')))+'</span></div>'
     + rows.map(function(k){ return row(k); }).join('')
     + '<div class="foot"><button onclick="cp('+i+')">Copy handoff for a new chat</button></div>'
     + '</div>';
@@ -203,7 +240,7 @@ document.getElementById('projects').innerHTML = PROJECTS.map(function(P,i){
 
 /* the count at the top: every task on the board, by status */
 var c = {};
-PROJECTS.forEach(function(P){ (P.tasks || []).forEach(function(k){ var s = status(k); c[s] = (c[s] || 0) + 1; }); });
+BOARD.forEach(function(P){ list(P).forEach(function(k){ var s = status(k); c[s] = (c[s] || 0) + 1; }); });
 document.getElementById('tally').innerHTML = ORDER.filter(function(s){ return c[s]; }).map(function(s){
   return '<span class="st '+s+'">'+LABEL[s]+' · '+c[s]+'</span>';
 }).join('');
@@ -214,7 +251,7 @@ function toast(msg){
   setTimeout(function(){ t.classList.remove('on'); }, 1600);
 }
 function cp(i){
-  var text = PROJECTS[i].handoff, ok = "Copied: " + PROJECTS[i].name + " handoff";
+  var text = String(BOARD[i].handoff == null ? "" : BOARD[i].handoff), ok = "Copied: " + BOARD[i].name + " handoff";
   if (!navigator.clipboard) { toast("Copy did not work"); return; }
   navigator.clipboard.writeText(text).then(function(){ toast(ok); }, function(){ toast("Copy did not work"); });
 }

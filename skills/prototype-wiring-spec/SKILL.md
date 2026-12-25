@@ -36,7 +36,7 @@ reskin is pending, see trap 7 below - wire after it, not before.
 
 ### 1. Read the intent
 
-- The root `CLAUDE.md` of the user's notes vault, then the project's own `CLAUDE.md`.
+- The root `CLAUDE.md` of the user's vault, then the project's own `CLAUDE.md`.
 - The canonical flow doc, usually a `User Flows*.md` or `Task Flows*.md` file in the
   project's design folder. Note which one the project file names as canonical; there
   are often two and one is stale.
