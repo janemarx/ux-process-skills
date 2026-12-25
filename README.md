@@ -16,7 +16,11 @@ The house rule runs through all of them: **you research, sketch and think. The A
 
 The skills start from your work: your interview synthesis, your paper sketches, your own writing.
 
-## Start here: put this in your instructions file
+## Start here
+
+How I start a session: I load vault-bootstrap and design-collaborator, then say what I want in my own words. It can be stream of consciousness. I add other skills as the conversation goes.
+
+The box below is the rules I work by, written down. Put it in your instructions file once, so every chat starts with them and you don't have to repeat them.
 
 Copy this into your main instructions file (in Claude Code, that is `CLAUDE.md`):
 
@@ -30,20 +34,59 @@ House rule: I research, sketch and think. You build and propose. I direct and de
   when the answer isn't in the project records.
 - Anything you would be inventing (copy, structure, scope) is my decision. Mechanics
   (fit, spacing, sample data, record corrections) are your call, stated in the report.
-- Before a task, check the skill list and load the skills that fit it.
+- Records: each project has its own CLAUDE.md that says where it stands. Read it,
+  and the newest handoff, before you answer. If they disagree, the newest handoff
+  wins.
+- If a project has no CLAUDE.md yet, offer to make one: what the project is,
+  where it stands, decisions made, open items, the next step, and the date it
+  was last updated.
+- Keep the project's CLAUDE.md current: offer to update it when something is
+  finished, a decision changes, or the session ends.
+- When I say I'm done or ready to hand off, write a short file in the project
+  folder, named handoff, the date and the topic (for example
+  handoff-2026-12-24-plugin-page.md), with what was said and decided. Update
+  the project's CLAUDE.md, and give me a line to paste into a new chat that
+  points to the handoff.
+- When a chat starts from a handoff, read it, then ask me what I want to add before
+  you start. My answer can be stream of consciousness. Don't go from the handoff
+  alone.
+- When I say I'm frustrated, stop and check the records with me. Something is
+  usually off: something to prune, or a CLAUDE.md to fix. Propose the fix and
+  wait for my yes.
+- Never prune or tidy my records without me. Propose it and wait for my yes.
 ```
 
-This is not a skill. Skills load only when a task calls for them. Your instructions file loads every time.
+This is not a skill. Skills load only when a task calls for them. Your instructions file loads at the start of a session: by itself where your app reads it (Claude Code does), or when you load vault-bootstrap.
 
-In my experience, new models often skip skills for a while after they come out. Putting the rule in the instructions file gives it a better chance, because that file loads every time. A model can still ignore that file too, so this is a best effort, not a guarantee.
+In my experience, new models often skip skills for a while after they come out. Putting the rule in the instructions file gives it a better chance, because that file is read at the start of the session. A model can still ignore that file too, so this is a best effort, not a guarantee.
 
 check-yourself and design-collaborator carry the plan gate too.
 
+## How the records work
+
+The skills work best when your AI can read what you already decided. I keep three kinds of record in my vault. CLAUDE.md is what Claude calls its instructions file. Other tools have their own name for the same file.
+
+- **One main CLAUDE.md.** It loads at the start of every session and points to each project. vault-bootstrap loads it.
+- **One CLAUDE.md per project.** It says where the project stands right now. Put this line near the top so it stays current: "Whenever you work in this folder, offer to update this file when something is finished, a decision changes, or the session ends."
+- **A handoff when I'm done with a chat.** I close out every conversation. I say I'm done, or ready to hand off, and the AI writes the handoff: a short file in the project folder, named handoff, the date and the topic (for example handoff-2026-12-24-plugin-page.md), with what was said and decided. Then it updates the project's CLAUDE.md. It is not fully automatic. You have to take part a little, so what happened in the chat doesn't stay only in the chat. If the handoff and the CLAUDE.md disagree, the newest handoff wins.
+
+  **Don't lean on the prompt.** The AI also gives me a line to paste into the new chat. Sometimes it gets stuck on small decisions and slows me down. The handoff is already written, so I open the new chat by saying what I want in my own words, and let the AI read the handoff for the rest. Starting fresh this way also keeps the AI's context fresh.
+
+**ripple is a different thing.** At important moments it makes sure every doc says the same thing across the board.
+
+That is how a new chat starts out knowing the project, and how I can find what I decided months later.
+
+**Pruning is yours.** This plugin does not keep your records organized for you. I don't schedule pruning, and it never happens without me. I'm there: the AI proposes what to prune, and I say yes or no. I only do it when I feel friction. When you start getting frustrated, that is the best time to open a new chat and say so. It usually means something in the records is off: something to prune, or a CLAUDE.md to fix.
+
 ## Spotlight
+
+The most important skills, and the ones I use the most.
 
 - **[check-yourself](skills/check-yourself/SKILL.md):** makes the AI stop and check your project records before it deletes, overwrites, states a fact or adds something you never decided. That includes your Figma canvas. ⚠ Heads up: it asks a lot. [Download](downloads/check-yourself.zip)
 - **[director-mode](skills/director-mode/SKILL.md):** runs a design decision as a few options with a recommended pick and a quick picture, one decision at a time, with you as the director. Works best in Claude, which can draw the options as pictures right in the chat. [Download](downloads/director-mode.zip)
 - **[vault-bootstrap](skills/vault-bootstrap/SKILL.md):** gets an AI oriented at the start of every session by loading your notes vault's main instructions file first, so you stop re-explaining your setup. Template. [Download](downloads/vault-bootstrap.zip)
+- **[design-collaborator](skills/design-collaborator/SKILL.md):** an operating manual for an AI design collaborator. Template. [Download](downloads/design-collaborator.zip)
+- **[figma-mcp-helper](skills/figma-mcp-helper/SKILL.md):** rules for reading and writing Figma through MCP without breaking the file. [Download](downloads/figma-mcp-helper.zip)
 - **[loopdeeloop](skills/loopdeeloop/SKILL.md):** builds, has a fresh reviewer check the work cold, fixes, and repeats until a round comes back clean. ⚠ Heads up: it uses a lot of tokens, so set a round limit. [Download](downloads/loopdeeloop.zip)
 - **[ux-case-study-writer](skills/ux-case-study-writer/SKILL.md):** you write your case study, and the AI keeps your words, checks the facts, organizes and marks the gaps. Claude only, for now. [Download](downloads/ux-case-study-writer.zip)
 
@@ -216,7 +259,7 @@ Next session, vault-bootstrap loads this record.
 
 Thirteen skills are templates: vault-bootstrap, design-collaborator, curate-skill-library, participant-recruitment, interview-synthesis-pipeline, usability-session-capture, concept-shaper, ux-mentor, tweak-loop, honest-review-and-text-map, ripple, switchboard and house-style. To use one, copy its folder from `skills/` into your own skills folder and fill in the parts in [brackets] there. One more skill has one fill-in: ux-case-study-writer (your case study questions).
 
-You don't have to fill them in by hand. Give the template to your AI agent and have it help you fill it out. It may already know some of the answers. Better: run a session in director-mode, load each template, and make it your own. You get a feel for director-mode that way, because it presents options for you to pick from.
+You don't have to fill them in by hand. Give the template to your AI agent and have it help you fill it out. It may already know some of the answers. Give it your files too: a brand kit or style guide fills in the colors and fonts in house-style, and your instructions file fills in much of design-collaborator. Better: run a session in director-mode, load each template, and make it your own. You get a feel for director-mode that way, because it presents options for you to pick from.
 
 If you install the plugin, edits inside the installed copy are lost when it updates, so keep your filled-in versions in your own skills folder.
 
@@ -232,22 +275,27 @@ github.com/janemarx/ux-process-skills
    there, and if anything looks off to you.
 2. Install the whole plugin. If you can't do it yourself, walk me
    through it one step at a time.
-3. Show me the house rule under "Start here" in the README. When I
-   say go, add it to my instructions file, or tell me where to
-   paste it.
-4. Read the director-mode skill and run the rest of this session
-   that way: show me options, recommend one, and let me pick.
+3. Show me the whole box under "Start here" in the README: the house
+   rule and every line under it. When I say go, add all of it to my
+   instructions file, or tell me where to paste it.
+4. Read the director-mode skill and use it for every choice in this
+   session: show me options, recommend one, and let me pick. Facts
+   about me are plain questions, not options.
 5. Thirteen of the skills are templates with blanks. Tell me what each
-   one does in one line, and ask which ones I want to set up.
-6. Take me through those one at a time. Use what you already know
-   about me. Ask me for facts as plain questions. If I don't know,
-   leave the blank and take out its example. Don't make anything up.
+   one does in one line and which are quick to set up. Recommend two
+   or three to start with, and ask which ones I want to set up.
+6. Take me through those one at a time. Before we start, ask me once
+   for the files that already hold the answers: my brand kit or style
+   guide, my site's CSS, my instructions file. Fill the blanks from
+   those and from what you already know about me. Ask me only for
+   what is left, as plain questions. If I don't know, leave the blank
+   and take out its example. Don't make anything up.
 7. Show me each finished skill. When I say go, save the whole skill
    folder as my own copy, outside the plugin, so an update can't
    erase it. Start its description with "My filled-in copy, use this
    one." Swap the template notes at the top for: "My copy. If a
-   blank is left, ask me once, then carry on." If you can't save
-   it, give me a zip to upload.
+   blank is left, ask me once, write my answer into this copy, then
+   carry on." If you can't save it, give me a zip to upload.
 8. At the end, tell me what you saved and where, what is still
    blank, and whether I need to restart.
 ```

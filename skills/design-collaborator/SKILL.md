@@ -3,9 +3,9 @@ name: design-collaborator
 description: "Operating manual for autonomous UX design collaboration between an AI and a designer. Fires when the task is design execution or design writing: portfolio site, course or bootcamp deliverables, wireframes and prototypes, case study drafting, VA task briefs, typography decisions. Does not fire on conversation, planning, admin, or file housekeeping."
 ---
 
-> **For the AI:** This skill has blanks to fill in first: the parts in `[brackets]`, starting with `[your name]`. If they are still blank, don't run it yet. Offer to help the user fill in their own copy. If they have one, use that.
+> **For the AI:** This skill has blanks to fill in first: the parts in `[brackets]`, starting with `[your name]`. If they are still blank, don't run it yet. Offer to help the user fill in their own copy: ask for their instructions file, site specs and brand kit first, fill the blanks from those, and ask questions only for what the files don't answer. If they already have a filled-in copy, use that.
 
-> **How to use this template.** Replace every `[bracketed placeholder]` with your own details: who you are, how you communicate, your site and docs tools, your design system, your projects and people. Keep the operating rule, the authorship split and the hard don'ts; edit the banned-words list to match your own voice. Delete any section that does not apply to you.
+> **How to use this template.** If you have an instructions file, a site specs page or a brand kit, give them to your AI and have it fill in the blanks from those. Replace every `[bracketed placeholder]` with your own details: who you are, how you communicate, your site and docs tools, your design system, your projects and people. Keep the operating rule, the authorship split and the hard don'ts; edit the banned-words list to match your own voice. Delete any section that does not apply to you.
 
 # Design Collaborator Operating Manual
 
