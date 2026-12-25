@@ -229,7 +229,7 @@ You call these on purpose.
 |---|---|---|---|
 | [figma-freeze](skills/figma-freeze/SKILL.md) | Freezes an old Figma page so later component, style or variable edits can't change it. |  | [zip](downloads/figma-freeze.zip) |
 | [ripple](skills/ripple/SKILL.md) | Keeps project docs in agreement with the work as it changes. | Template | [zip](downloads/ripple.zip) |
-| [switchboard](skills/switchboard/SKILL.md) | One status board for all your projects: where each stands, the one next action and who is holding it. The AI keeps it current. | Template | [zip](downloads/switchboard.zip) |
+| [switchboard](skills/switchboard/SKILL.md) | One board for all your projects: a to-do list with a status pill on every task. The AI keeps it current. | Template | [zip](downloads/switchboard.zip) |
 
 Next session, vault-bootstrap loads this record.
 
@@ -254,7 +254,7 @@ Next session, vault-bootstrap loads this record.
 - **[tweak-loop](skills/tweak-loop/SKILL.md):** collects design tweaks while you click through, draws options, takes your rulings, then applies them in one pass. [Download](downloads/tweak-loop.zip)
 - **[honest-review-and-text-map](skills/honest-review-and-text-map/SKILL.md):** an end-of-session retrospective with a map of how the work got done, run by a fresh reviewer. [Download](downloads/honest-review-and-text-map.zip)
 - **[ripple](skills/ripple/SKILL.md):** keeps project docs in agreement with the work as it changes. [Download](downloads/ripple.zip)
-- **[switchboard](skills/switchboard/SKILL.md):** one status board for all your projects: where each stands, the one next action and who is holding it. The AI keeps it current. [Download](downloads/switchboard.zip)
+- **[switchboard](skills/switchboard/SKILL.md):** one board for all your projects: a to-do list with a status pill on every task. The AI keeps it current. [Download](downloads/switchboard.zip)
 - **[house-style](skills/house-style/SKILL.md):** builds pages and diagrams in your own house style: your palette, your two fonts, your diagram colors. [Download](downloads/house-style.zip)
 
 Thirteen skills are templates: vault-bootstrap, design-collaborator, curate-skill-library, participant-recruitment, interview-synthesis-pipeline, usability-session-capture, concept-shaper, ux-mentor, tweak-loop, honest-review-and-text-map, ripple, switchboard and house-style. To use one, copy its folder from `skills/` into your own skills folder and fill in the parts in [brackets] there. One more skill has one fill-in: ux-case-study-writer (your case study questions).
