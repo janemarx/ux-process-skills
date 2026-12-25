@@ -18,7 +18,7 @@ The skills start from your work: your interview synthesis, your paper sketches, 
 
 ## Start here
 
-How I start a session: I load vault-bootstrap and design-collaborator, then say what I want in my own words. It can be stream of consciousness. I add other skills as the conversation goes.
+How I start a session: I load vault-bootstrap and design-collaborator, then say what I want in my own words. It can be stream of consciousness. I add other skills as the conversation goes. Sometimes I ask the AI to consult the skill library to help harness the plan. Further into a conversation I might say: "What skills are we using? Let's consult the skill library to make sure we're harnessed correctly."
 
 The box below is the rules I work by, written down. Put it in your instructions file once, so every chat starts with them and you don't have to repeat them.
 
