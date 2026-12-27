@@ -38,6 +38,7 @@ h1{font-size:19px;margin:0;letter-spacing:-.01em}
 .sech{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--border);background:var(--head)}
 .sech b{font-size:15px}
 .sech span{font-size:12px;color:var(--text-3)}
+.sech>span{white-space:nowrap;flex:0 0 auto}
 .row{display:grid;grid-template-columns:104px 1fr auto;gap:12px;align-items:baseline;padding:8px 14px;border-bottom:1px solid var(--border)}
 .row:last-child{border-bottom:none}
 .row .t{font-size:14.5px}
@@ -47,6 +48,13 @@ h1{font-size:19px;margin:0;letter-spacing:-.01em}
 .row .n:empty{display:none}
 .row.isdone .t{color:var(--text-3)}
 .foot{padding:9px 14px;border-top:1px solid var(--border)}
+/* a card closes and opens on a click of its header */
+.sech[role=button]{cursor:pointer}
+.sech[role=button]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.sech .tg{white-space:pre;color:var(--text-2)}
+.sec.shut .row,.sec.shut .foot{display:none}
+.sec.shut .sech{border-bottom:none}
+.secall{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 button{font:inherit;font-size:12px;color:var(--text);padding:5px 11px;border-radius:8px;border:1px solid var(--border-strong);background:var(--card);cursor:pointer;min-height:32px}
 button:hover{background:var(--accent-faint)}
 @media(max-width:640px){.row{grid-template-columns:96px 1fr}.row .n{grid-column:2;text-align:left}}
@@ -212,27 +220,52 @@ function tasksOf(P){
 
 /* Do now: the rows marked now, in that order, with the project's name beside each */
 var nowRows = [];
-BOARD.forEach(function(P){ list(P).forEach(function(k){ if (k.now && status(k) === 'turn') nowRows.push({k:k, p:P.name}); }); });
+BOARD.forEach(function(P){ list(P).forEach(function(k){ if (k.now && status(k) === 'turn') nowRows.push({k:k, p:(P.name == null ? "" : String(P.name))}); }); });
 nowRows.sort(function(a,b){ return Number(a.k.now) - Number(b.k.now); });
 nowRows = nowRows.slice(0, 5);
 if (nowRows.length) {
   document.getElementById('now').innerHTML = nowRows.map(function(x){
     var n = String(x.k.n == null ? "" : x.k.n).trim();
-    return row(x.k, n ? n + " · " + x.p : x.p);   /* the note, then the project's name */
+    return row(x.k, (n && x.p) ? n + " · " + x.p : (n || x.p));   /* the note, then the project's name */
   }).join('');
   document.getElementById('nowcount').textContent = nowRows.length === 1 ? "1 task" : nowRows.length + " tasks";
 } else {
   document.getElementById('nowsec').style.display = 'none';
 }
 
+/* Cards close and open. Which ones are closed is kept in this browser, by project name,
+   so it holds across the reload. If the browser blocks storage, every card starts open. */
+var CKEY = "sb_closed:" + location.pathname;
+function shutRead(){ try { var o = JSON.parse(localStorage.getItem(CKEY) || "{}"); return (o && typeof o === "object" && !Array.isArray(o)) ? o : {}; } catch (e) { return {}; } }
+function shutWrite(o){ try { localStorage.setItem(CKEY, JSON.stringify(o)); } catch (e) {} }
+var SHUT = shutRead();
+function cardKey(i){   /* by project name; a second card with the same name gets its own key; a card with no name goes by its place */
+  var n = BOARD[i] && BOARD[i].name; if (n == null || String(n).trim() === "") return "#" + i;
+  n = String(n); var k = 0; for (var j = 0; j < i; j++) { if (BOARD[j] && String(BOARD[j].name) === n) k++; }
+  return "n:" + n + (k ? "#" + k : "");
+}
+function isShut(i){ return Object.prototype.hasOwnProperty.call(SHUT, cardKey(i)) && SHUT[cardKey(i)] === true; }
+if (BOARD.length) { (function(){ var live = {}; BOARD.forEach(function(P,i){ live[cardKey(i)] = 1; }); Object.keys(SHUT).forEach(function(k){ if (!live[k]) delete SHUT[k]; }); })(); }   /* forget cards that are gone */
+function secSet(i, shut){
+  var el = document.getElementById('sec' + i); if (!el) return;
+  if (shut) el.classList.add('shut'); else el.classList.remove('shut');
+  var h = el.querySelector('.sech'); if (h) h.setAttribute('aria-expanded', shut ? 'false' : 'true');
+  var g = el.querySelector('.tg'); if (g) g.textContent = shut ? ' +' : ' \u2212';
+}
+function secToggle(i){ var shut = !isShut(i); if (shut) SHUT[cardKey(i)] = true; else delete SHUT[cardKey(i)]; shutWrite(SHUT); secSet(i, shut); }
+function secAll(shut){ BOARD.forEach(function(P,i){ if (shut) SHUT[cardKey(i)] = true; else delete SHUT[cardKey(i)]; secSet(i, shut); }); shutWrite(SHUT); }
+function secHead(e,i){ var x = e.target; while (x && x !== e.currentTarget) { var n = (x.tagName || '').toLowerCase(); if (n === 'button' || n === 'a') return; x = x.parentNode; } secToggle(i); }
+function secKey(e,i){ if (e.target !== e.currentTarget) return; if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); secToggle(i); } }
+
 /* one card per project */
-document.getElementById('projects').innerHTML = BOARD.map(function(P,i){
+document.getElementById('projects').innerHTML = (BOARD.length ? '<div class="secall"><button onclick="secAll(true)">Collapse all</button><button onclick="secAll(false)">Open all</button></div>' : '') + BOARD.map(function(P,i){
+  var shut = isShut(i);
   var rows = tasksOf(P);
   /* tasks on hold are not counted as left */
   var left = rows.filter(function(k){ var s = status(k); return s !== 'done' && s !== 'hold'; }).length;
   var held = rows.filter(function(k){ return status(k) === 'hold'; }).length;
-  return '<div class="sec">'
-    + '<div class="sech"><b>'+esc(P.name)+'</b><span>'+(left ? left+' left' : (held ? 'on hold' : (rows.length ? 'all done' : '')))+'</span></div>'
+  return '<div class="sec'+(shut ? ' shut' : '')+'" id="sec'+i+'">'
+    + '<div class="sech" role="button" tabindex="0" aria-expanded="'+(shut ? 'false' : 'true')+'" onclick="secHead(event,'+i+')" onkeydown="secKey(event,'+i+')"><b>'+esc(P.name)+'<span class="tg">'+(shut ? ' +' : ' \u2212')+'</span></b><span>'+(left ? left+' left' : (held ? 'on hold' : (rows.length ? 'all done' : '')))+'</span></div>'
     + rows.map(function(k){ return row(k); }).join('')
     + '<div class="foot"><button onclick="cp('+i+')">Copy handoff for a new chat</button></div>'
     + '</div>';
@@ -251,7 +284,7 @@ function toast(msg){
   setTimeout(function(){ t.classList.remove('on'); }, 1600);
 }
 function cp(i){
-  var text = String(BOARD[i].handoff == null ? "" : BOARD[i].handoff), ok = "Copied: " + BOARD[i].name + " handoff";
+  var text = String(BOARD[i].handoff == null ? "" : BOARD[i].handoff), ok = "Copied: " + (BOARD[i].name == null ? "" : BOARD[i].name + " ") + "handoff";
   if (!navigator.clipboard) { toast("Copy did not work"); return; }
   navigator.clipboard.writeText(text).then(function(){ toast(ok); }, function(){ toast("Copy did not work"); });
 }

@@ -31,6 +31,7 @@ Start from `assets/switchboard-template.html`. Name the board's location in the 
   - the project name and how many tasks are left. Tasks on hold are not counted. When nothing is left and a task is on hold, the card says "on hold".
   - **one row per task:** a status pill, the task in a few words, and a short note only when the row needs one. A row can link to the thing it is about: a web page, a file, or a link into an app.
   - **a copy-handoff button:** puts a compact brief on the clipboard for a fresh chat or another agent
+  - **a header that closes and opens the card:** a click on it closes the card down to that one line, and another click opens it. The page remembers which cards are closed, in that browser. A closed card hides its rows and its copy-handoff button. Collapse all and Open all sit above the cards. Do now does not close.
 
 The page puts the rows of a card in status order: Your turn, In progress, Not started, Waiting, On hold, Done.
 
@@ -69,7 +70,7 @@ On hold is the user's call:
 10. **Handoff strings stay technical.** They are written for the next AI, not for the user: date and time, state, exact file names, what was verified, what is next. They get pasted into a fresh chat. Keep each string on one line. Put a backslash before any double quote inside it, and double any backslash. Rewrite a project's handoff string in the same pass as its rows.
 11. **Bump the build stamp on every rewrite.** The page reloads itself, and the stamp is how it knows to show the "changed" bar. Read the time from the system for both stamps. Do not guess it. UPDATED is written for the user to read: day, date, time. BUILD is the same moment in any form, as long as it changes on every rewrite.
 12. **Edit the config block only.** The tasks, the goal line and the two stamps are one block of data at the top of the page's script. Change that block. Leave the rest of the page alone, except the palette variables when the user wants their own colors.
-13. **Check the page after every rewrite.** Open it in a browser and confirm the rows show and every pill says one of the six statuses. A status word the page does not know shows as written, so a wrong word is easy to see. With no browser, check that the script has no syntax error. One wrong quote mark in the data leaves the page empty.
+13. **Check the page after every rewrite.** Open it in a browser, open any card that is closed, and confirm the rows show and every pill says one of the six statuses. A status word the page does not know shows as written, so a wrong word is easy to see. With no browser, check that the script has no syntax error. One wrong quote mark in the data leaves the page empty.
 
 ## Setting it up
 
