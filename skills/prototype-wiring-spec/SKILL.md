@@ -157,7 +157,7 @@ page.flowStartingPoints = [
 ]
 ```
 
-`figma.currentPage` resets between calls; call `setCurrentPageAsync` at the top of
+`figma.currentPage` is not reliable at the start of a call (it can be the file's first page or the page an earlier call left it on); call `setCurrentPageAsync` at the top of
 every script.
 
 ## Prototype variables and conditions
