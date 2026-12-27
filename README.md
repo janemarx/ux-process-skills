@@ -263,7 +263,7 @@ Thirteen skills are templates: vault-bootstrap, design-collaborator, curate-skil
 
 You don't have to fill them in by hand. Give the template to your AI agent and have it help you fill it out. It may already know some of the answers. Give it your files too: a brand kit or style guide fills in the colors and fonts in house-style, and your instructions file fills in much of design-collaborator. Better: run a session in director-mode, load each template, and make it your own. You get a feel for director-mode that way, because it presents options for you to pick from.
 
-If you install the plugin, edits inside the installed copy are lost when it updates, so keep your filled-in versions in your own skills folder.
+If you install the plugin, edits inside the installed copy are lost when it updates, so keep your filled-in versions in your own skills folder. Then add your filled-in copies to your app as skills. In the Claude app, zip the folder and upload it as a skill (first turn on code execution, under Settings, Capabilities). In Claude Code or another agent, put the folder in the agent's own skills folder. The blank ones from the plugin still load, so start each of your descriptions with "My filled-in copy, use this one." vault-bootstrap needs this most. A copy kept only in a folder inside the vault may not load in a new chat, because the vault is not connected until this skill runs.
 
 ## Set up a vault
 
@@ -376,7 +376,9 @@ github.com/janemarx/ux-process-skills
    erase it. Start its description with "My filled-in copy, use this
    one." Swap the template notes at the top for: "My copy. If a
    blank is left, ask me once, write my answer into this copy, then
-   carry on." If you can't save it, give me a zip to upload.
+   carry on." If saving the folder does not add it to my app as a
+   skill, also give me a zip to upload. Always do this for
+   vault-bootstrap.
 9. At the end, tell me what you saved and where, what is still
    blank, and whether I need to restart.
 ```

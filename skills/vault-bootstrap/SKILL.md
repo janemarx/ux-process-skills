@@ -5,7 +5,7 @@ description: "Orient Claude at the start of a fresh session by loading the root 
 
 > **For the AI:** This skill has blanks to fill in first: `[your vault path]`, `[your vault name]`, `[your skills folder]` and the fallback facts near the end. If they are still blank, don't run it yet. Offer to help the user fill in their own copy. If they have one, use that. No vault yet? Read SET-UP-A-VAULT.md in this skill's folder and walk the user through it first.
 
-> **How to use this template:** Replace every `[bracketed]` placeholder with your own details: your vault path and name, your skills folder, and the fallback facts near the end. This template assumes your main instructions file is CLAUDE.md at the vault root; rename it everywhere if yours differs. No CLAUDE.md yet? Create one at your vault root with your folder map, tone rules and active projects. Delete any surface in Step 1 that you never use. The rest is the pattern and can stay as written.
+> **How to use this template:** Replace every `[bracketed]` placeholder with your own details: your vault path and name, your skills folder, and the fallback facts near the end. This template assumes your main instructions file is CLAUDE.md at the vault root; rename it everywhere if yours differs. No CLAUDE.md yet? Create one at your vault root with your folder map, tone rules and active projects. Delete any surface in Step 1 that you never use. The rest is the pattern and can stay as written. Save your filled-in copy in your app as a skill. A copy kept only inside your vault may not load in a new chat, because the vault is not connected until this skill runs.
 
 # Vault Bootstrap
 
