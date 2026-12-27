@@ -36,17 +36,32 @@ One fill-in: `[your case study questions]` in step 2.
 
 ## The tabs
 
+- **Read me first:** the first tab in every case study Doc. A new chat reads it before anything else. It holds five things:
+  - what each tab is and what may be done to it
+  - the point of the case study and how it ends
+  - the user's rules for how this Doc is worked (rulings about the content stay in the one list in Records)
+  - where everything else is: the live product, the design file, the shared folder, the decks
+  - where things stand, with a date
+
+  Anything that does not exist yet is written as "Not yet". Nothing is made up. The AI changes "Where things stand" and the date directly, with no suggestion, whenever they change. In a Doc that already exists, the AI asks before adding this tab. In a new Doc it is made with the Doc.
+- **Decisions:** every decision about the design as it is made: the date, what it was before, what it is after, and the user's reason in their own words when they gave one, copied from the dictation tab. The AI adds each entry directly. Rulings about the case study's words stay in Records.
 - **Draft:** sections, facts from the records, and the questions, each with "Your answer:".
 - **Dictation, word for word:** everything the user says, types or hand-writes, exactly, with date, time and the question it answers.
 - **Records:** facts, quotes, rulings and cut sections.
 - **How this doc was made:** a timed list of each step.
 - **New structure (draft):** the user's answers in the order the story needs.
 - **Polished read:** the clean version the user reads top to bottom.
-- At the end the tabs are cleaned to "1 · The page", "2 · Dictation, word for word", "3 · Records", and "Old · ..." for the rest.
+- At the end the tabs are cleaned to "1 · The page", "2 · Dictation, word for word", "3 · Records", and "Old · ..." for the rest. Read me first stays first and its list of tabs is changed to the new names. Decisions stays, after Records.
+
+## The Doc can start when the project starts
+
+The user can write the case study while they build. On day one the Doc has four tabs: Read me first, the dictation tab, Decisions and Records. Everything they say or type about the project goes in the dictation tab as it happens. Before the Draft questions exist, the bold line has the date, the time and what they were working on. Each decision goes in Decisions, and facts go in Records. Steps 2 to 7 wait until they say they are ready to write the case study.
+
+When they ask for a new version of the draft, or a draft is reordered whole, it goes in a new tab. The old tab gets a name that says it is old (for example "Old · Draft") and is not edited. Small changes stay in the same tab.
 
 ## The steps
 
-1. **Read the records first.** That means the project's main instructions file, the newest handoffs, the user's other case studies and every dictation tab. Never ask what they answer.
+1. **Read the records first.** If the Doc has a Read me first tab, read it first. If it has none, read the other tabs and the records, then offer to add one, filled in from what you read. Offer a Decisions tab the same way if that is missing. Carry on with what the user asked while they decide. The records are the project's main instructions file, the newest handoffs, the user's other case studies and every dictation tab. Never ask what they answer.
 2. **Set up the Draft tab.** The questions start from `[your case study questions: your course's case study prompts, or your own list]`, in an order such as Introduction, Research, Define, Design, Test, Conclusion, Timeline. The facts under each section come from the records.
 3. **Run the loop, one question at a time.**
    - The user dictates or free writes, and the raw words go in the dictation tab, at the bottom, under a bold line with the date, the time and the question.
